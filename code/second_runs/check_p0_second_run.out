@@ -1,0 +1,16 @@
+# command: python check_p0.py   (in the same copy, after the second run of the segment [0.05, 0.1])
+cert_p0_N200_r0.0003_0.0004: r=[0.0003,0.0004] intervals=576 kinks=12 max g upper=0.0019608579 min g lower=0.0019450581 maxT=0.0179 dg recorded on 24 pieces (range [-48.87,49]) -> OK
+cert_p0_N200_r0.0004_0.0005: r=[0.0004,0.0005] intervals=346 kinks=7 max g upper=0.0019682440 min g lower=0.0019479489 maxT=0.00801 dg recorded on 14 pieces (range [-9.498,9.599]) -> OK
+cert_p0_N200_r0.0005_0.001: r=[0.0005,0.001] intervals=793 kinks=19 max g upper=0.0020013842 min g lower=0.0019459286 maxT=0.00544 dg recorded on 38 pieces (range [-3.251,3.338]) -> OK
+cert_p0_N200_r0.001_0.003: r=[0.001,0.003] intervals=709 kinks=18 max g upper=0.0020338788 min g lower=0.0019485839 maxT=0.00924 dg recorded on 36 pieces (range [-0.05716,0.104]) -> OK
+cert_p0_N200_r0.003_0.01: r=[0.003,0.01] intervals=409 kinks=12 max g upper=0.0020830216 min g lower=0.0019628545 maxT=0.0145 dg recorded on 24 pieces (range [0.002336,0.008952]) -> OK
+cert_p0_N200_r0.01_0.05: r=[0.01,0.05] intervals=329 kinks=10 max g upper=0.0021244346 min g lower=0.0019642324 maxT=0.0146 dg recorded on 20 pieces (range [0.000203,0.001742]) -> OK
+cert_p0_N200_r0.05_0.1: r=[0.05,0.1] intervals=107 kinks=3 max g upper=0.0021238773 min g lower=0.0019835166 maxT=0.0108 dg recorded on 6 pieces (range [9.597e-05,0.0001386]) -> OK
+junction r=0.0004: glued=True
+junction r=0.0005: glued=True
+junction r=0.001: glued=True
+junction r=0.003: glued=True
+junction r=0.01: glued=True
+junction r=0.05: glued=True
+SUMMARY p=0 r in [0.0003, 0.1]: segments=7 intervals=3269 kinks=81 max g upper=0.0021244346 min g lower=0.0019450581 g(r_a) in [0.001948531513571767, 0.0019504827601415642] g(r_b) in [0.0020031744254246754, 0.0021046223008958378] max tail T=0.0179 M range 600..960 bound 0.00607 holds: True -> OK
+# exit code 0, wall time 11.0 s

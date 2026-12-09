@@ -1,0 +1,26 @@
+{
+  "title": "Radical Catch-Up and the Low-Rate Growth Collapse: Growth Floors, a Boundary Layer and a Conditional Dichotomy",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-09",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "affiliation": "International Monetary Fund",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>In the leader-follower model of Liu, Mian and Sufi (2022), productivity growth collapses to the diffusion rate as the interest rate goes to zero; they prove this for a linear cost of effort. We study the model with radical catch-up, as in Chikis, Goldberg and L&oacute;pez-Salido (2021) and Akcigit and Ates (2023): a follower's success closes the whole gap with a constant probability p &gt; 0. We keep the market structure and use a strictly convex investment cost with zero marginal cost at zero. For every symmetric stationary Markov perfect equilibrium we prove an exact law for the deepest follower's effort, a floor on effort at the tie, a flux identity for growth and a rent-dissipation bound. These give a floor on the lower limit of growth as the rate goes to zero that is uniform in p in (0, 0.05] and is 3.2 times the diffusion rate in our calibration with cost scale 1. On a branch of equilibria at p = 0 certified by interval arithmetic, growth stays below 0.00213 for rates in [0.0003, 0.1], about a third of that floor. On certified branches for four positive values of p, growth falls strictly as the rate r rises on (0, 64p]. On the ray r = theta p we derive a boundary-layer limit, which, with a first-order correction for diffusion on the plateau, matches thirty computed equilibria to within 2.2 percent, and whose growth rate decays like 1/theta. The main finite-p result is a dichotomy on explicit parameter boxes: under one hypothesis, a lower bound on the flow value of a tie, every equilibrium either has a bounded tie loss or grows at a rate of at least 1.9 to 11 percent of the smallest boundary-layer growth rate on the box.</p><p><strong>Status.</strong> Version v1.0, 9 December 2026. Not yet peer reviewed. The results for every equilibrium are proved; the constants of the uniform floor are evaluated by a program in floating point. The two certified results hold on the certified branches, not for every equilibrium; they are computer-assisted with interval arithmetic and are proved given three tail lemmas, which the paper states as hypotheses, with the conditions that the programs test, and does not prove. The interval code has not been verified by a proof assistant or by a second implementation, and the stored certificate files record results, so an interval is verified by running the generating program again. The floor that is uniform in p bites only for r of order p^3. We do not prove what growth at p = 0 does below r = 0.0003, nor that equilibria at small p and fixed r are close to the certified branch, so we do not prove that the two low-rate limits differ. The boundary-layer limit and the 1/theta decay are formal derivations, confirmed numerically. The dichotomy is proved without diffusion, at cost scale 1 and for p up to 10^-5, conditional on the hypothesis on the flow value of a tie; neither that hypothesis nor the exclusion of a bounded tie loss is proved, and both are stated as open problems with numerical evidence. The comparison with computed equilibria, the searches for a second equilibrium and one example with a non-monotone leader value are computed, not proved. The paper contains no empirical work.</p><p><strong>Programs.</strong> The programs (Python 3 with NumPy, SciPy and mpmath), their saved outputs, the stored equilibria and the certificate files are at https://github.com/tatashbar/radical-catch-up-low-rate-growth, in the folder code/, whose README gives the command, the output file and the run time of each program and the statement it supports. The paper and its LaTeX source are in the folder paper/.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable 5.2 (Anthropic) and Astra 6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper, saved outputs and stored data CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "step-by-step innovation",
+    "leapfrogging",
+    "low interest rates",
+    "productivity growth",
+    "Markov perfect equilibrium",
+    "computer-assisted proof"
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "v1.0"
+}

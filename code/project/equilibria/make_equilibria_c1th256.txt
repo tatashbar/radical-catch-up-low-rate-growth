@@ -1,0 +1,9 @@
+c1th256 p=0.005 N=800 rV0=0.09474 g=0.1366 meangap=35.5 it=99 d=8.5e-10 S=19 einf=0.4314 minDL=4.3e-03 maxDF=-5.2e-06 minEF-einf=4.9e-08 t=0s
+c1th256 p=0.0015 N=1000 rV0=0.09656 g=0.1324 meangap=48.3 it=94 d=9.9e-10 S=33 einf=0.4356 minDL=4.6e-02 maxDF=-1.3e-05 minEF-einf=1.2e-06 t=0s
+c1th256 p=0.0005 N=1500 rV0=0.09470 g=0.1313 meangap=71.8 it=90 d=1.0e-09 S=55 einf=0.4313 minDL=1.0e-01 maxDF=-1.0e-06 minEF-einf=2.2e-07 t=0s
+c1th256 p=0.00015 N=2000 rV0=0.08877 g=0.1308 meangap=120.9 it=106 d=8.3e-10 S=100 einf=0.4175 minDL=1.7e-01 maxDF=-2.9e-08 minEF-einf=9.7e-09 t=0s
+c1th256 p=5e-05 N=3000 rV0=0.07819 g=0.1299 meangap=196.5 it=848 d=9.1e-10 S=172 einf=0.3916 minDL=2.0e-01 maxDF=-5.1e-09 minEF-einf=2.1e-09 t=1s
+c1th256 p=1.5e-05 N=5000 rV0=0.05907 g=0.1274 meangap=332.6 it=99999 d=8.2e-09 S=309 einf=0.3398 minDL=1.9e-01 maxDF=-5.8e-10 minEF-einf=1.6e-10 t=64s
+c1th256 p=5e-06 N=8000 rV0=0.03622 g=0.1227 meangap=522.9 it=99999 d=5.1e-08 S=512 einf=0.2653 minDL=1.6e-01 maxDF=2.1e-09 minEF-einf=2.3e-11 t=97s
+c1th256 p=1.5e-06 N=12000 rV0=0.01454 g=0.1142 meangap=808.6 it=99999 d=2.3e-07 S=824 einf=0.1667 minDL=1.1e-01 maxDF=5.6e-09 minEF-einf=-4.0e-10 t=142s
+c1th256 p=5e-07 N=20000 rV0=0.00447 g=0.1050 meangap=1130.8 it=99999 d=7.1e-07 S=1166 einf=0.0907 minDL=6.2e-02 maxDF=4.2e-09 minEF-einf=-1.7e-10 t=177s

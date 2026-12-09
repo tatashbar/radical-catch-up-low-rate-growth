@@ -1,0 +1,5 @@
+pi_0=0.2000 pi_1=0.24469 pi_-1=0.16172 pi_inf=1.0000 pi_-inf=2.09e-20 kappa*lnl=0.00191
+c=1 rbar=0: x_low=0.02211 eta_low=0.0221 ray floor=0.00155 (0.82 x kappa lnl)
+c=1 rbar=1: x_low=0.01481 eta_low=0.0148 ray floor=0.00143 (0.75 x kappa lnl)
+c=3 rbar=0: x_low=0.02219 eta_low=0.0074 ray floor=0.00114 (0.60 x kappa lnl)
+c=3 rbar=1: x_low=0.01484 eta_low=0.0049 ray floor=0.00095 (0.50 x kappa lnl)

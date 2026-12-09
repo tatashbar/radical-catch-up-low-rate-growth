@@ -1,0 +1,15 @@
+reference run: p=0.00015 theta=0.0625 N=2000 d1=68.611 A=0.11912
+  stored equilibrium             damp=0.3: iters=8, last change=7.4e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=6.9e-10, max|eF-eF*|=6.2e-11
+  stored equilibrium             damp=0.05: iters=38, last change=9.5e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=5.8e-10, max|eF-eF*|=1.4e-11
+  all zero                       damp=0.3: iters=90, last change=9.8e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=6.2e-10, max|eF-eF*|=4.3e-11
+  all zero                       damp=0.05: iters=631, last change=8.5e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=7.9e-10, max|eF-eF*|=6.9e-11
+  leader lazy, follower at cap   damp=0.3: iters=179, last change=7.2e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=6.1e-10, max|eF-eF*|=4.5e-11
+  leader lazy, follower at cap   damp=0.05: iters=1016, last change=9.7e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=6.3e-10, max|eF-eF*|=5.7e-11
+  leader races to gap 5 only     damp=0.3: iters=96, last change=9.3e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=6.7e-10, max|eF-eF*|=2.5e-11
+  leader races to gap 5 only     damp=0.05: iters=630, last change=9.8e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=7.9e-10, max|eF-eF*|=2.5e-11
+  both 0.1                       damp=0.3: iters=93, last change=6.5e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=7.1e-10, max|eF-eF*|=3.1e-11
+  both 0.1                       damp=0.05: iters=627, last change=9.8e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=7.9e-10, max|eF-eF*|=2.9e-11
+  random 1                       damp=0.3: iters=105, last change=9.8e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=6.5e-10, max|eF-eF*|=2.8e-11
+  random 1                       damp=0.05: iters=881, last change=9.9e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=7.6e-10, max|eF-eF*|=1.0e-10
+  random 2                       damp=0.3: iters=137, last change=9.3e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=6.3e-10, max|eF-eF*|=3.9e-11
+  random 2                       damp=0.05: iters=719, last change=9.2e-11, d1=68.611, A=0.11912, tie effort=2.000, max|eL-eL*|=7.4e-10, max|eF-eF*|=6.2e-11

@@ -1,0 +1,26 @@
+Part 2: Corollary T2, k = 0, c = 1, theta in [1/16, 1], eps = 0.1; smallest limit growth rate on a 5-point theta grid g_lim = 0.0467
+  xi=0.2: p0=7.012e-06; at p0: d1=75.5 (d_bad=10.00), S=50, s1=50, G_lo=0.0128, uniform floor for p <= p0: 0.00219 (0.047 of g_lim); limit p -> 0: G_lo=0.0133 (= xi^2/(2 bF) = 0.0133), floor 0.00228 (0.049 of g_lim)
+     p=1e-08: S sqrt p=0.133, s1=49, G_lo=0.0133 (p sum of delta+ = 0.0133), floor=0.00228
+     p=1e-06: S sqrt p=0.132, s1=49, G_lo=0.0131 (p sum of delta+ = 0.0134), floor=0.00225
+     p=1e-05: conditions fail (d1=63.2 vs d_bad=10.00; s1=50 vs S=41)
+     p=1e-04: conditions fail (d1=20.0 vs d_bad=10.00; s1=50 vs S=12)
+  xi=0.3: p0=2.032e-05; at p0: d1=66.6 (d_bad=10.00), S=44, s1=44, G_lo=0.0286, uniform floor for p <= p0: 0.00488 (0.105 of g_lim); limit p -> 0: G_lo=0.0300 (= xi^2/(2 bF) = 0.0300), floor 0.00511 (0.110 of g_lim)
+     p=1e-08: S sqrt p=0.200, s1=44, G_lo=0.0300 (p sum of delta+ = 0.0300), floor=0.00511
+     p=1e-06: S sqrt p=0.199, s1=44, G_lo=0.0297 (p sum of delta+ = 0.0301), floor=0.00506
+     p=1e-05: S sqrt p=0.196, s1=44, G_lo=0.0290 (p sum of delta+ = 0.0305), floor=0.00495
+     p=1e-04: conditions fail (d1=30.0 vs d_bad=10.00; s1=44 vs S=19)
+  xi=0.5: p0=7.927e-05; at p0: d1=56.2 (d_bad=10.00), S=37, s1=37, G_lo=0.0786, uniform floor for p <= p0: 0.01326 (0.284 of g_lim); limit p -> 0: G_lo=0.0833 (= xi^2/(2 bF) = 0.0833), floor 0.01403 (0.301 of g_lim)
+     p=1e-08: S sqrt p=0.333, s1=36, G_lo=0.0833 (p sum of delta+ = 0.0834), floor=0.01402
+     p=1e-06: S sqrt p=0.332, s1=36, G_lo=0.0828 (p sum of delta+ = 0.0836), floor=0.01395
+     p=1e-05: S sqrt p=0.329, s1=37, G_lo=0.0817 (p sum of delta+ = 0.0840), floor=0.01376
+     p=1e-04: conditions fail (d1=50.0 vs d_bad=10.00; s1=37 vs S=32)
+  xi=0.7: p0=2.057e-04; at p0: d1=48.8 (d_bad=10.00), S=32, s1=32, G_lo=0.1522, uniform floor for p <= p0: 0.02525 (0.541 of g_lim); limit p -> 0: G_lo=0.1633 (= xi^2/(2 bF) = 0.1633), floor 0.02703 (0.579 of g_lim)
+     p=1e-08: S sqrt p=0.467, s1=32, G_lo=0.1633 (p sum of delta+ = 0.1634), floor=0.02702
+     p=1e-06: S sqrt p=0.466, s1=32, G_lo=0.1626 (p sum of delta+ = 0.1636), floor=0.02690
+     p=1e-05: S sqrt p=0.465, s1=32, G_lo=0.1609 (p sum of delta+ = 0.1642), floor=0.02664
+     p=1e-04: S sqrt p=0.460, s1=32, G_lo=0.1556 (p sum of delta+ = 0.1661), floor=0.02579
+  xi=0.85: p0=3.421e-04; at p0: d1=46.0 (d_bad=10.00), S=30, s1=30, G_lo=0.2226, uniform floor for p <= p0: 0.03637 (0.779 of g_lim); limit p -> 0: G_lo=0.2408 (= xi^2/(2 bF) = 0.2408), floor 0.03919 (0.840 of g_lim)
+     p=1e-08: S sqrt p=0.567, s1=29, G_lo=0.2407 (p sum of delta+ = 0.2409), floor=0.03918
+     p=1e-06: S sqrt p=0.566, s1=29, G_lo=0.2398 (p sum of delta+ = 0.2411), floor=0.03904
+     p=1e-05: S sqrt p=0.563, s1=29, G_lo=0.2377 (p sum of delta+ = 0.2417), floor=0.03871
+     p=1e-04: S sqrt p=0.560, s1=29, G_lo=0.2310 (p sum of delta+ = 0.2437), floor=0.03767

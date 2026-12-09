@@ -1,0 +1,5 @@
+pi_(-inf) (gap 300) = 2.088e-20
+shooting_c1th16k0_p0.00015.txt: theta=0.0625 p=0.00015 points=155 D in [0.06,65.56] min rho=0.715, max solve residual=9.0e-10, min rho/max residual=7.94e+08, min rho/(r|F1|)=3.13 (at D=0.06)
+shooting_c1th16k0_p5e-06.txt: theta=0.0625 p=5e-06 points=385 D in [8.28,376.3] min rho=8.49, max solve residual=4.0e-08, min rho/max residual=2.12e+08, min rho/(r|F1|)=69.9 (at D=376)
+shooting_th16k0_p1.5e-05.txt: theta=0.0625 p=1.5e-05 points=499 D in [0.05,215.4] min rho=4.14, max solve residual=2.0e-08, min rho/max residual=2.07e+08, min rho/(r|F1|)=17.7 (at D=0.05)
+shooting_th1k0_p0.00015.txt: theta=1 p=0.00015 points=299 D in [0.05,48.28] min rho=2.83, max solve residual=8.0e-09, min rho/max residual=3.53e+08, min rho/(r|F1|)=13.4 (at D=48.3)

@@ -1,0 +1,1 @@
+72 equilibria: max relative flux-identity error 5.95e-14; min over s of (G_s - G_deep) = -1.340e-07; max |eF_deep - BR(y*(rV0))| (p>0) = 2.61e-06

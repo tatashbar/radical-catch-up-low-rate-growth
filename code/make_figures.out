@@ -1,0 +1,6 @@
+p=0.05: 228 intervals with r>0, r in [0.00034,3.16], median rel. width 2.03e-02, max rel. width 1.04e-01
+p=0.02: 486 intervals with r>0, r in [0.000101,1.27], median rel. width 1.14e-02, max rel. width 2.89e-02
+p=0.005: 1448 intervals with r>0, r in [8.5e-06,0.319], median rel. width 3.52e-03, max rel. width 1.35e-02
+p=0.002: 3277 intervals with r>0, r in [1.35e-06,0.128], median rel. width 1.29e-03, max rel. width 7.32e-03
+p=0: 3290 intervals, r in [0.0003,0.0997], g in [0.0019451,0.0021244], median rel. width 2.04e-03, max rel. width 8.16e-02
+limit_vs_equilibria: 30 equilibria, ratio g_eq/(g_lim+lnl*kap*M) in [0.979,0.999]

@@ -1,0 +1,62 @@
+A. Lemma X' constants, W_bar = min(G_inf, 1/2)/2, p = 1e-6 (delta pi neglected here)
+  A=0.05 th=0.0625: G_inf=0.260 xi_X=0.319  Lemma X: n=12, K=1.78e+10   Lemma X-prime: n*=3, K=458.1
+  A=0.05 th=0.2500: G_inf=0.153 xi_X=0.253  Lemma X: n=12, K=1.11e+11   Lemma X-prime: n*=3, K=731.3
+  A=0.05 th=1.0000: G_inf=0.049 xi_X=0.147  Lemma X: n=10, K=4.37e+09   Lemma X-prime: n*=3, K=973.1
+  A=0.10 th=0.0625: G_inf=0.389 xi_X=0.374  Lemma X: n=9, K=1.92e+06   Lemma X-prime: n*=3, K=142.4
+  A=0.10 th=0.2500: G_inf=0.262 xi_X=0.318  Lemma X: n=8, K=1.18e+06   Lemma X-prime: n*=3, K=216.0
+  A=0.10 th=1.0000: G_inf=0.095 xi_X=0.201  Lemma X: n=8, K=3.21e+06   Lemma X-prime: n*=2, K=52.1
+  A=0.20 th=0.0625: G_inf=0.573 xi_X=0.407  Lemma X: n=5, K=581   Lemma X-prime: n*=2, K=13.2
+  A=0.20 th=0.2500: G_inf=0.430 xi_X=0.382  Lemma X: n=6, K=3.84e+03   Lemma X-prime: n*=2, K=16.9
+  A=0.20 th=1.0000: G_inf=0.183 xi_X=0.268  Lemma X: n=6, K=9.42e+03   Lemma X-prime: n*=2, K=23.3
+
+B. Proposition X' at the computed p, k = 0, c = 1 (hypotheses use only d1, A, theta, p)
+  th=0.0625 p=1.5e-05: d1=219, A=0.1205; S=145, delta pi_(S+1)=7.6e-11; tau=0.824, n*=3, K=118 <= slope bound 298; certified sqrt(p) d1 >= 0.442 (actual 0.848)
+  th=0.0625 p=1.5e-06: d1=695, A=0.1210; S=462, delta pi_(S+1)=0.0e+00; tau=0.950, n*=4, K=566 <= slope bound 952; certified sqrt(p) d1 >= 0.451 (actual 0.851)
+  th=0.0625 p=5.0e-05: d1=120, A=0.1200; S=79, delta pi_(S+1)=9.5e-07; tau=0.824, n*=3, K=119 <= slope bound 162; certified sqrt(p) d1 >= 0.441 (actual 0.845)
+  th=0.0625 p=5.0e-06: d1=380, A=0.1208; S=252, delta pi_(S+1)=1.7e-17; tau=0.824, n*=3, K=118 <= slope bound 520; certified sqrt(p) d1 >= 0.443 (actual 0.850)
+  th=0.0625 p=5.0e-07: d1=1204, A=0.1211; S=802, delta pi_(S+1)=0.0e+00; tau=0.950, n*=4, K=565 <= slope bound 1652; certified sqrt(p) d1 >= 0.451 (actual 0.851)
+  th=0.0039 p=1.5e-05: d1=224, A=0.1065; S=148, delta pi_(S+1)=5.0e-11; tau=0.807, n*=3, K=107 <= slope bound 304; certified sqrt(p) d1 >= 0.449 (actual 0.866)
+  th=0.0039 p=1.5e-06: d1=709, A=0.1069; S=471, delta pi_(S+1)=0.0e+00; tau=0.942, n*=4, K=464 <= slope bound 968; certified sqrt(p) d1 >= 0.458 (actual 0.868)
+  th=0.0039 p=5.0e-05: d1=122, A=0.1060; S=80, delta pi_(S+1)=8.3e-07; tau=0.807, n*=3, K=108 <= slope bound 164; certified sqrt(p) d1 >= 0.448 (actual 0.863)
+  th=0.0039 p=5.0e-06: d1=388, A=0.1068; S=257, delta pi_(S+1)=8.4e-18; tau=0.942, n*=4, K=465 <= slope bound 528; certified sqrt(p) d1 >= 0.458 (actual 0.867)
+  th=0.0039 p=5.0e-07: d1=1229, A=0.1070; S=818, delta pi_(S+1)=0.0e+00; tau=0.942, n*=4, K=463 <= slope bound 1679; certified sqrt(p) d1 >= 0.458 (actual 0.869)
+
+C. Run statistics per (c, theta, k = 0 or k > 0)
+  c=1 th=0.0039 k=0 (5 runs, k up to 0.0): A 0.106..0.107; sqrt(p)*leader slope at follower exit 2.337..2.352; sqrt(p) d1 0.863..0.869
+  c=1 th=0.0039 k>0 (5 runs, k up to 14.1): A 0.004..0.078; sqrt(p)*leader slope at follower exit 3.628..75.090; sqrt(p) d1 0.138..0.645
+  c=1 th=0.0625 k=0 (5 runs, k up to 0.0): A 0.120..0.121; sqrt(p)*leader slope at follower exit 2.233..2.250; sqrt(p) d1 0.845..0.851
+  c=1 th=1.0000 k>0 (15 runs, k up to 42.4): A 0.010..0.209; sqrt(p)*leader slope at follower exit 1.409..20.407; sqrt(p) d1 0.047..0.575
+  c=3 th=0.0625 k=0 (5 runs, k up to 0.0): A 0.135..0.136; sqrt(p)*leader slope at follower exit 4.773..4.839; sqrt(p) d1 1.974..1.985
+  c=3 th=0.0625 k>0 (5 runs, k up to 14.1): A 0.018..0.111; sqrt(p)*leader slope at follower exit 6.435..57.174; sqrt(p) d1 0.412..1.588
+
+D. Proposition Y on the runs, c = 1: A >= C#(G_lo) + th G_lo with G_lo from the run's own sqrt(p) d1
+  th=0.0625 k= 0.00 p=1.5e-05: y=0.848, G_lo=0.2360 (G_inf=0.4324), A >= 0.0426 (actual 0.1205)
+  th=0.0625 k= 0.00 p=1.5e-06: y=0.851, G_lo=0.2401 (G_inf=0.4334), A >= 0.0438 (actual 0.1210)
+  th=0.0625 k= 0.00 p=5.0e-05: y=0.845, G_lo=0.2312 (G_inf=0.4314), A >= 0.0412 (actual 0.1200)
+  th=0.0625 k= 0.00 p=5.0e-06: y=0.850, G_lo=0.2386 (G_inf=0.4330), A >= 0.0434 (actual 0.1208)
+  th=0.0625 k= 0.00 p=5.0e-07: y=0.851, G_lo=0.2410 (G_inf=0.4336), A >= 0.0441 (actual 0.1211)
+  th=1.0000 k= 2.58 p=1.5e-05: y=0.423, G_lo=0.0581 (G_inf=0.1545), A >= 0.0598 (actual 0.1664)
+  th=1.0000 k= 8.16 p=1.5e-06: y=0.220, G_lo=0.0158 (G_inf=0.0842), A >= 0.0159 (actual 0.0877)
+  th=1.0000 k= 1.41 p=5.0e-05: y=0.497, G_lo=0.0785 (G_inf=0.1733), A >= 0.0816 (actual 0.1883)
+  th=1.0000 k= 4.47 p=5.0e-06: y=0.331, G_lo=0.0357 (G_inf=0.1259), A >= 0.0363 (actual 0.1338)
+  th=1.0000 k=14.14 p=5.0e-07: y=0.137, G_lo=0.0061 (G_inf=0.0481), A >= 0.0061 (actual 0.0492)
+  th=1.0000 k= 0.77 p=1.5e-05: y=0.550, G_lo=0.0984 (G_inf=0.1861), A >= 0.1033 (actual 0.2034)
+  th=1.0000 k= 2.45 p=1.5e-06: y=0.434, G_lo=0.0624 (G_inf=0.1578), A >= 0.0643 (actual 0.1703)
+  th=1.0000 k= 0.42 p=5.0e-05: y=0.575, G_lo=0.1057 (G_inf=0.1911), A >= 0.1113 (actual 0.2094)
+  th=1.0000 k= 1.34 p=5.0e-06: y=0.508, G_lo=0.0848 (G_inf=0.1766), A >= 0.0884 (actual 0.1922)
+  th=1.0000 k= 4.24 p=5.0e-07: y=0.342, G_lo=0.0387 (G_inf=0.1297), A >= 0.0394 (actual 0.1382)
+  th=1.0000 k= 7.75 p=1.5e-05: y=0.227, G_lo=0.0163 (G_inf=0.0873), A >= 0.0165 (actual 0.0911)
+  th=1.0000 k=24.49 p=1.5e-06: y=0.080, G_lo=0.0021 (G_inf=0.0234), A >= 0.0021 (actual 0.0237)
+  th=1.0000 k= 4.24 p=5.0e-05: y=0.336, G_lo=0.0352 (G_inf=0.1274), A >= 0.0358 (actual 0.1355)
+  th=1.0000 k=13.42 p=5.0e-06: y=0.143, G_lo=0.0065 (G_inf=0.0509), A >= 0.0065 (actual 0.0522)
+  th=1.0000 k=42.43 p=5.0e-07: y=0.047, G_lo=0.0007 (G_inf=0.0104), A >= 0.0007 (actual 0.0104)
+  th=0.0039 k= 2.58 p=1.5e-05: y=0.516, G_lo=0.0865 (G_inf=0.3398), A >= 0.0041 (actual 0.0591)
+  th=0.0039 k= 8.16 p=1.5e-06: y=0.230, G_lo=0.0174 (G_inf=0.1667), A >= 0.0002 (actual 0.0145)
+  th=0.0039 k= 1.41 p=5.0e-05: y=0.645, G_lo=0.1337 (G_inf=0.3916), A >= 0.0095 (actual 0.0782)
+  th=0.0039 k= 4.47 p=5.0e-06: y=0.373, G_lo=0.0455 (G_inf=0.2653), A >= 0.0012 (actual 0.0362)
+  th=0.0039 k=14.14 p=5.0e-07: y=0.138, G_lo=0.0063 (G_inf=0.0907), A >= 0.0000 (actual 0.0045)
+  th=0.0039 k= 0.00 p=1.5e-05: y=0.866, G_lo=0.2460 (G_inf=0.4576), A >= 0.0312 (actual 0.1065)
+  th=0.0039 k= 0.00 p=1.5e-06: y=0.868, G_lo=0.2501 (G_inf=0.4585), A >= 0.0322 (actual 0.1069)
+  th=0.0039 k= 0.00 p=5.0e-05: y=0.863, G_lo=0.2410 (G_inf=0.4565), A >= 0.0300 (actual 0.1060)
+  th=0.0039 k= 0.00 p=5.0e-06: y=0.867, G_lo=0.2485 (G_inf=0.4582), A >= 0.0318 (actual 0.1068)
+  th=0.0039 k= 0.00 p=5.0e-07: y=0.869, G_lo=0.2509 (G_inf=0.4587), A >= 0.0325 (actual 0.1070)

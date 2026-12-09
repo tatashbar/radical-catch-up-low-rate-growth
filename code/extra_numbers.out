@@ -1,0 +1,90 @@
+1. Example after Theorem 1: lambda = 4, sigma = 4, kappa = 1, p = 0.5, r = 0.001, c = 1, cap 2 (quadratic cost)
+  N=150: iterations 84, last change of efforts 9.5e-11; first gap s with L_s - L_(s-1) < 0: 15 (negative at every gap from there to 100: True; smallest increment -7.2243e-03); smallest gap at which the leader's effort is below 1e-9: 14; stationary mass at gaps above 14: 6.8e-14; g = 0.92313
+  N=300: iterations 84, last change of efforts 8.1e-11; first gap s with L_s - L_(s-1) < 0: 15 (negative at every gap from there to 100: True; smallest increment -7.2243e-03); smallest gap at which the leader's effort is below 1e-9: 14; stationary mass at gaps above 14: 2.1e-15; g = 0.92313
+
+2. Limit problem (Result 1), k = 0, c = 1: tie value A = theta v, growth rate, and theta * g_lim
+  closed form of Proposition 3: (sqrt(65)-7)/4 = 0.265564; times ln(lambda) = 0.050622
+  theta=0.0625   A=0.12123  z*=1.12702  plateau effort=0.433847  atom=0.86732  g_lim=0.122311  theta*g_lim=0.00764
+  theta=0.125    A=0.13466  z*=1.07990  plateau effort=0.408804  atom=0.88399  g_lim=0.113112  theta*g_lim=0.01414
+  theta=0.25     A=0.15719  z*=0.99591  plateau effort=0.363898  atom=0.91080  g_lim=0.097187  theta*g_lim=0.02430
+  theta=0.5      A=0.18892  z*=0.86186  plateau effort=0.292362  atom=0.94542  g_lim=0.073498  theta*g_lim=0.03675
+  theta=1        A=0.22186  z*=0.68571  plateau effort=0.201545  atom=0.97596  g_lim=0.046661  theta*g_lim=0.04666
+  theta=30       A=0.26450  z*=0.13184  plateau effort=0.008815  atom=0.99996  g_lim=0.001695  theta*g_lim=0.05085
+  theta=100      A=0.26525  z*=0.07213  plateau effort=0.002652  atom=1.00000  g_lim=0.000507  theta*g_lim=0.05069
+  theta=1000     A=0.26553  z*=0.02280  plateau effort=0.000266  atom=1.00000  g_lim=0.000051  theta*g_lim=0.05063
+  theta=10000    A=0.26556  z*=0.00721  plateau effort=0.000027  atom=1.00000  g_lim=0.000005  theta*g_lim=0.05062
+  the tie value of the limit problem equals 0.20 at theta = 0.625 and is larger above
+
+3. Limit against the 30 stored equilibria with p <= 5e-5, c = 1 (Section 5): without and with the correction
+  runs: 30; with k = 0: 10
+  k = 0: computed g / g_lim between 0.9955 and 0.9995
+  all runs: computed g / g_lim between 0.9955 and 2.7582
+  largest shortfall of the limit: k = 42.43, theta = 1, p = 5.0e-07: g_lim = 0.00323, computed 0.00890, shortfall 63.7%
+  all runs: computed g / (g_lim + ln(lambda) kappa M) between 0.9788 and 0.9995
+
+4. Routes to (H_A): discounted share of time at the tie and in the racing region (k = 0, c = 1 runs)
+   omega_0 = r * (discounted time at the tie, starting from the tie); racing = gaps where the follower is at the cap
+  eq_c1th16k0_p0.00015.npz: theta=0.0625 p=1.5e-04 A=0.1191 omega_0/sqrt(p)=0.143 racing share=0.1435; mean industry flow: tie -3.600, racing -3.137, beyond 0.8130; racing share at which A = 0 with these flows: 0.204
+  eq_c1th16k0_p1.5e-05.npz: theta=0.0625 p=1.5e-05 A=0.1205 omega_0/sqrt(p)=0.146 racing share=0.1474; mean industry flow: tie -3.600, racing -3.047, beyond 0.8126; racing share at which A = 0 with these flows: 0.210
+  eq_c1th16k0_p1.5e-06.npz: theta=0.0625 p=1.5e-06 A=0.1210 omega_0/sqrt(p)=0.146 racing share=0.1487; mean industry flow: tie -3.600, racing -3.015, beyond 0.8121; racing share at which A = 0 with these flows: 0.212
+  eq_c1th16k0_p5e-05.npz: theta=0.0625 p=5.0e-05 A=0.1200 omega_0/sqrt(p)=0.145 racing share=0.1459; mean industry flow: tie -3.600, racing -3.083, beyond 0.8128; racing share at which A = 0 with these flows: 0.207
+  eq_c1th16k0_p5e-06.npz: theta=0.0625 p=5.0e-06 A=0.1208 omega_0/sqrt(p)=0.146 racing share=0.1482; mean industry flow: tie -3.600, racing -3.028, beyond 0.8123; racing share at which A = 0 with these flows: 0.211
+  eq_c1th16k0_p5e-07.npz: theta=0.0625 p=5.0e-07 A=0.1211 omega_0/sqrt(p)=0.146 racing share=0.1490; mean industry flow: tie -3.600, racing -3.009, beyond 0.8120; racing share at which A = 0 with these flows: 0.212
+  eq_c1th256k0_p0.00015.npz: theta=0.0039 p=1.5e-04 A=0.1052 omega_0/sqrt(p)=0.141 racing share=0.1460; mean industry flow: tie -3.600, racing -3.133, beyond 0.7908; racing share at which A = 0 with these flows: 0.200
+  eq_c1th256k0_p1.5e-05.npz: theta=0.0039 p=1.5e-05 A=0.1065 omega_0/sqrt(p)=0.143 racing share=0.1498; mean industry flow: tie -3.600, racing -3.045, beyond 0.7901; racing share at which A = 0 with these flows: 0.205
+  eq_c1th256k0_p1.5e-06.npz: theta=0.0039 p=1.5e-06 A=0.1069 omega_0/sqrt(p)=0.143 racing share=0.1512; mean industry flow: tie -3.600, racing -3.015, beyond 0.7897; racing share at which A = 0 with these flows: 0.207
+  eq_c1th256k0_p5e-05.npz: theta=0.0039 p=5.0e-05 A=0.1060 omega_0/sqrt(p)=0.142 racing share=0.1483; mean industry flow: tie -3.600, racing -3.080, beyond 0.7905; racing share at which A = 0 with these flows: 0.203
+  eq_c1th256k0_p5e-06.npz: theta=0.0039 p=5.0e-06 A=0.1068 omega_0/sqrt(p)=0.143 racing share=0.1506; mean industry flow: tie -3.600, racing -3.027, beyond 0.7898; racing share at which A = 0 with these flows: 0.207
+  eq_c1th256k0_p5e-07.npz: theta=0.0039 p=5.0e-07 A=0.1070 omega_0/sqrt(p)=0.144 racing share=0.1514; mean industry flow: tie -3.600, racing -3.009, beyond 0.7895; racing share at which A = 0 with these flows: 0.208
+  eq_c1th1k0_p0.00015.npz: theta=1.0000 p=1.5e-04 A=0.2164 omega_0/sqrt(p)=0.197 racing share=0.1237; mean industry flow: tie -3.600, racing -3.205, beyond 0.9587; racing share at which A = 0 with these flows: 0.228
+
+5. Shooting map, first run (theta = 1/16, p = 1.5e-4): Remark on the small-D end
+  delta pi_1 = 0.16172; smallest solved D = 0.0600; failed solves at D = [0.0573, 0.0548, 0.0523, 0.05]
+  bracket A(D) - delta pi_1 - D^2/2 - r D: positive at every solved D <= 0.3527 (40 points), negative at every solved D >= 0.3691; all positive points lie below all negative ones: True
+  for solved D <= 0.34: A(D) between 0.2267 and 0.2286; bracket between 0.0081 and 0.0651
+    D=0.3371: rho=44.4180, A=0.22667, bracket=+0.0081, eta_1 d_2 = rho - bracket = 44.4099
+    D=0.0988: rho=5.5037, A=0.22793, bracket=+0.0613, eta_1 d_2 = rho - bracket = 5.4424
+    D=0.0600: rho=0.7147, A=0.22861, bracket=+0.0651, eta_1 d_2 = rho - bracket = 0.6496
+  largest rho on the run: 159.4 at D = 1.003
+  every MPE with kappa = 0: A <= delta pi_1 + d1^2/2 + r d1.  With r <= 1e-5: d1 < 0.06 forces A < 0.1635;  A >= 0.20 forces d1 >= 0.277
+  smallest rho away from the MPE on each run (first 5 grid points next to the MPE left out):
+    shooting_c1th16k0_p0.00015.txt: min rho = 0.715 at D = 0.06; rho > 0 at all 150 points: True
+    shooting_c1th16k0_p5e-06.txt: min rho = 49.7 at D = 358.1; rho > 0 at all 380 points: True
+    shooting_th16k0_p1.5e-05.txt: min rho = 4.14 at D = 0.05; rho > 0 at all 494 points: True
+    shooting_th1k0_p0.00015.txt: min rho = 16.3 at D = 43.02; rho > 0 at all 294 points: True
+
+6. Stored equilibria: number, largest last change of efforts, and solves that stopped at the iteration cap
+  72 files; largest stored last change d = 3.38e-06
+  solves stopped at the cap of 99999 iterations: 17; their last change d from 3.5e-09 to 3.4e-06
+     c1th1 p=5e-07 N=20000 d=8.9e-09
+     c1th16k0 p=1.5e-06 N=12000 d=2.5e-08
+     c1th16k0 p=5e-07 N=20000 d=1.0e-07
+     c1th1k003 p=5e-07 N=20000 d=5.9e-09
+     c1th1k03 p=5e-07 N=20000 d=1.6e-08
+     c1th256 p=1.5e-05 N=5000 d=8.2e-09
+     c1th256 p=5e-06 N=8000 d=5.1e-08
+     c1th256 p=1.5e-06 N=12000 d=2.3e-07
+     c1th256 p=5e-07 N=20000 d=7.1e-07
+     c1th256k0 p=1.5e-05 N=5000 d=3.5e-09
+     c1th256k0 p=5e-06 N=8000 d=1.9e-08
+     c1th256k0 p=1.5e-06 N=12000 d=1.4e-07
+     c1th256k0 p=5e-07 N=20000 d=3.4e-06
+     c3th16 p=1.5e-06 N=12000 d=7.3e-09
+     c3th16 p=5e-07 N=20000 d=2.1e-07
+     c3th16k0 p=1.5e-06 N=12000 d=5.0e-09
+     c3th16k0 p=5e-07 N=20000 d=1.3e-08
+
+7. Theorem 5, stored certificate at p = 0: kinks with a positive enclosure of dg/dr on both pieces
+  stored run: intervals 3290, kinks 78; kinks with dg/dr > 0 certified: 32, the smallest at r = 0.0015997; largest kink without: r = 0.0014894
+
+8. Table 4, last column: floor divided by the smallest limit growth rate on the theta range of the row
+  g_lim(1/16,0) = 0.1223, g_lim(1/4,0) = 0.0972, g_lim(1,0) = 0.0467
+  A_min=0.10 theta in [1/16,1]: floor 0.00248 / 0.0467 = 5.3%
+  A_min=0.10 theta in [1/16,1/4]: floor 0.00498 / 0.0972 = 5.1%
+  A_min=0.10 theta in {1/16}: floor 0.01003 / 0.1223 = 8.2%
+  A_min=0.20 theta in [1/16,1]: floor 0.00494 / 0.0467 = 10.6%
+  A_min=0.20 theta in [1/16,1/4]: floor 0.00992 / 0.0972 = 10.2%
+  A_min=0.05 theta in [1/16,1]: floor 0.00087 / 0.0467 = 1.9%
+  p_1 = 1e-8, A_min = 0.10, theta in [1/16,1]: floor 0.00381 / 0.0467 = 8.2%
+
+9. Arithmetic: kappa ln(lambda) = 0.0019062; 0.00607/0.0021245 = 2.857; 0.0021245/(kappa ln lambda) = 1.1145; 0.0019450/(kappa ln lambda) = 1.0204; 0.0021245/0.00607 = 0.350

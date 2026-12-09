@@ -1,0 +1,897 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepgfplotslibrary{fillbetween}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Radical Catch-Up and the Low-Rate Growth Collapse: Growth Floors, a Boundary Layer and a Conditional Dichotomy},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.25}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{hypothesis}{Hypothesis}
+\newtheorem{result}{Result}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Cs}{C^{\sharp}}
+\newcommand{\eb}{\bar\eta}
+\newcommand{\Cb}{\bar C}
+\newcommand{\lnl}{\ln\lambda}
+\newcommand{\pinf}{\pi_{-\infty}}
+\newcommand{\src}[1]{\nolinkurl{#1}}
+\newcommand{\st}[1]{\textsc{#1}}
+
+\definecolor{s1}{HTML}{257DE0}
+\definecolor{s2}{HTML}{F47230}
+\definecolor{s3}{HTML}{00B894}
+\definecolor{s4}{HTML}{F2A600}
+\definecolor{s5}{HTML}{6A4CE2}
+\definecolor{ink2}{HTML}{666666}
+
+\title{Radical Catch-Up and the Low-Rate Growth Collapse:\\ Growth Floors, a Boundary Layer and a Conditional Dichotomy}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 9 December 2026}
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent
+In the leader--follower model of \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}), productivity growth collapses to the diffusion rate as the interest rate goes to zero; they prove this for a linear cost of effort. We study the model with radical catch-up, as in \hyperlink{cite.cgl2021}{Chikis et~al.} (\hyperlink{cite.cgl2021}{2021}) and \hyperlink{cite.akcigitates2023}{Akcigit and Ates} (\hyperlink{cite.akcigitates2023}{2023}): a follower's success closes the whole gap with a constant probability $p>0$. We keep the market structure and use a strictly convex investment cost with zero marginal cost at zero. For every symmetric stationary Markov perfect equilibrium we prove an exact law for the deepest follower's effort, a floor on effort at the tie, a flux identity for growth and a rent-dissipation bound. These give a floor on $\liminf_{r\to0} g$ that is uniform in $p\in(0,0.05]$ and is $3.2$ times the diffusion rate in our calibration with cost scale $c=1$. On a branch of equilibria at $p=0$ certified by interval arithmetic, growth stays below $0.00213$ for $r\in[0.0003,0.1]$, about a third of that floor; we do not prove what growth at $p=0$ does below $r=0.0003$, nor that equilibria at small $p$ and fixed $r$ are close to this branch. On certified branches for four positive values of $p$, growth falls strictly as $r$ rises on $(0,64p]$. These two computer-assisted results are proved given three tail lemmas, which we state as hypotheses and do not prove. The floor that is uniform in $p$ bites only for $r$ of order $p^3$. On the ray $r=\theta p$ we derive a boundary-layer limit, which, with a first-order correction for diffusion on the plateau, matches thirty computed equilibria to within $2.2\%$, and whose growth rate decays like $1/\theta$ (a formal expansion, confirmed numerically). The main finite-$p$ result is a dichotomy on explicit parameter boxes, without diffusion ($\kappa=0$), at cost scale $c=1$ and for $p\le10^{-5}$: under one hypothesis, a lower bound on the flow value of a tie, every equilibrium either has a bounded tie loss or grows at a rate of at least $1.9\%$ to $11\%$ of the smallest boundary-layer growth rate on the box. Neither that hypothesis nor the exclusion of a bounded tie loss is proved; we state both as open problems and give three numerical checks of the second; our method stops near a tie loss of about $2.2/A$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} step-by-step innovation; leapfrogging; low interest rates; productivity growth; Markov perfect equilibrium; computer-assisted proof.
+
+\noindent\textbf{JEL codes:} O31, O33, O40, L13, E43, C73.
+
+\section{Introduction}\label{sec:intro}
+
+\hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}) study a duopoly in which a leader and a follower race up a quality ladder, one step at a time, with Bertrand competition inside each market. As the interest rate $r$ falls to zero, the leader's value of staying ahead rises without bound, followers give up, and aggregate productivity growth falls to the rate $\kappa\lnl$ at which technology diffuses. Hikes from very low rates then raise growth. The limit is their Theorem~5.5 (p.~208), and they state the inverted-U relation between growth and the interest rate as its implication (p.~209). Their model allows a twice continuously differentiable, weakly convex cost of effort, under regularity conditions (p.~202); the theorem is proved under a linear cost, $c(\eta)=c\,\eta$, which they assume throughout their Section~5 (p.~204). In their Section~6 they solve the model numerically with a quadratic cost and report that growth again converges to $\kappa\lnl$ (pp.~213--214). Their Section~7.2 notes that if followers always leapfrog, lower rates raise growth instead, and conjectures that the limiting result survives when the chance of sudden leapfrogging vanishes as the follower falls infinitely behind. For their three-state example, \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}, p.~199) also state that their Proposition~1, by which a fall in $r$ raises the leader's investment more than the follower's, continues to hold if the follower can sometimes, but not always, leapfrog the leader (Section~A.2 of their Online Supplementary Material); that result concerns investment rather than growth. Radical catch-up with a constant probability is not new. \hyperlink{cite.akcigitates2023}{Akcigit and Ates} (\hyperlink{cite.akcigitates2023}{2023}) let a follower's success close the whole gap with a constant probability and calibrate it, and \hyperlink{cite.cgl2021}{Chikis et~al.} (\hyperlink{cite.cgl2021}{2021}) estimate a model of this kind that nests the model of \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}). In that model \hyperlink{cite.cgl2021}{Chikis et~al.} (\hyperlink{cite.cgl2021}{2021}) show numerically that a $5\%$ chance of radical catch-up removes the inverted-U relation between growth and the discount rate; \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}) cite that study in their footnote~10. Separately, \hyperlink{cite.cgl2023}{Chikis et~al.} (\hyperlink{cite.cgl2023}{2023}) correct the quantitative transition dynamics of \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}), and the original authors reply in \hyperlink{cite.lmsreply}{Liu et~al.} (\hyperlink{cite.lmsreply}{2024}).
+
+This paper asks what can be \emph{proved} in this model, in a version with a strictly convex investment cost whose marginal cost is zero at zero effort. A follower's success is radical with probability $p$, in which case the follower draws level with the leader at once, and incremental otherwise. We ask three questions. What does the deepest follower invest at low rates? Is low-rate growth bounded away from $\kappa\lnl$ uniformly in $p>0$? And on what scale of $r$ relative to $p$ does the collapse set in?
+
+\paragraph{Main results.} We sort the results by how they are established, and we label every statement accordingly.
+
+\emph{Results for every equilibrium (Section~\ref{sec:every}).} A symmetric Markov perfect equilibrium (MPE) exists for every $r>0$ and $p\in[0,1]$, and in every MPE the follower's value falls with the gap (Theorem~\ref{thm:exist}). The deepest follower's effort obeys an exact law, $\Cs(y)+\theta y = rV_0-\pinf$ with $\theta=r/p$ (Proposition~\ref{prop:deep}): the probability $p$ enters only through $\theta$. Neck-and-neck effort has a floor that does not depend on $p$ (Lemma~\ref{lem:tie}). Growth satisfies an exact flux identity (Theorem~\ref{thm:flux}) and a rent-dissipation bound (Theorem~\ref{thm:rent}).
+
+\emph{The low-rate limit at fixed $p$ (Section~\ref{sec:lowrate}).} In every MPE, $\liminf_{r\to0} g(r,p)$ is at least $G^\sharp = 0.00607$ for $c=1$, which is $3.2$ times $\kappa\lnl$, uniformly in $p\in(0,0.05]$ (Theorem~\ref{thm:U}). At $p=0$, an interval-arithmetic certificate gives a branch of equilibria on which growth stays in $[0.0019450,0.0021245]$ for $r\in[0.0003,0.1]$ (Theorem~\ref{thm:p0}). So for every $p\in(0,0.05]$, growth at low enough rates is more than $2.8$ times the largest growth rate on the certified $p=0$ branch (Corollary~\ref{cor:noncommute}). This is a comparison with one certified branch on $[0.0003,0.1]$; it is not a statement about $\lim_{r\to0}g(r,0)$. For four values of $p$, a second certificate gives a branch of equilibria on which growth is strictly decreasing in $r$ on $(0,64p]$ (Theorem~\ref{thm:hike}). Both certificates are proved given the tail lemmas, which we state as Hypotheses~\ref{hyp:S}, \ref{hyp:T} and~\ref{hyp:M} in Appendix~\ref{app:cert} and do not prove. The uniform floor, however, bites only for $r\le Kp^3$ with $K\approx2\times10^{-4}$ at $c=1$, which is far below any rate of interest.
+
+\emph{The boundary layer $r\asymp p$ (Section~\ref{sec:layer}).} With $r=\theta p$ and $\kappa=k\sqrt p$ there is an explicit scaling limit in the rescaled gap $s\sqrt p$ (Result~\ref{res:limit}, a formal derivation). Its growth rate $g_{\lim}(\theta,k)$ decays like $1/\theta$ (Proposition~\ref{prop:decay}, a formal expansion confirmed numerically), so in the limit problem no floor uniform in $r/p$ exists, and with a first-order correction for diffusion on the plateau it matches thirty computed equilibria to within $2.2\%$ (without the correction the limit falls short by up to $64\%$ at the largest $k$).
+
+\emph{Finite $p$ on the ray (Section~\ref{sec:tie}).} Here the key object is the follower's tie loss $d_1=V_0-F_1$. We prove that a large tie loss forces both firms to race over a range of gaps proportional to it (Theorem~\ref{thm:T}), and that a tie loss of order $1/\sqrt p$ gives a growth floor at every $p$ below an explicit threshold (Corollary~\ref{cor:T2}). We then exclude a band of tie losses on whole parameter boxes (Theorem~\ref{thm:band}). Chaining the two gives the dichotomy (Theorem~\ref{thm:dich}), which we prove without diffusion ($\kappa=0$) and at $c=1$: on explicit boxes with $p\le10^{-5}$, every MPE in which the flow value of a tie exceeds $A_{\min}$ has either $d_1<d_{lo}$ or growth at least an explicit floor, which is $1.9\%$ to $11\%$ of the smallest boundary-layer growth rate on the box, depending on the box.
+
+\paragraph{What we prove and what we do not.} Theorems~\ref{thm:exist}--\ref{thm:U} and the structural results of Section~\ref{sec:tie} are proved for every MPE. Theorems~\ref{thm:p0} and~\ref{thm:hike} are computer-assisted and hold on certified branches, not for every MPE; they are proved given the tail lemmas (Hypotheses~\ref{hyp:S}, \ref{hyp:T} and~\ref{hyp:M}), whose conditions the programs test on every interval but which we do not prove. The scaling limit of Section~\ref{sec:layer} is formal. The dichotomy is proved \emph{conditional} on the hypothesis $A\ge A_{\min}$, where $A=rV_0-\pinf$. Two statements remain open (Section~\ref{sec:open}): the hypothesis (H$_A$) itself, and (L), the absence of equilibria with a tie loss below $d_{lo}\approx 2.2/A_{\min}$. A proof of (H$_A$) would make the dichotomy unconditional; a proof of (L) would turn it into a growth floor conditional on (H$_A$) alone; both together would give an unconditional floor. We give numerical evidence for (L) from three methods, including a shooting map that can see unstable equilibria (Section~\ref{sec:numerics}), and explain why our band method cannot reach below a tie loss of about $2.2/A$, which is an estimate and not a proved bound.
+
+\paragraph{Related literature.} The model is the step-by-step duopoly of \hyperlink{cite.ahhv2001}{Aghion et~al.} (\hyperlink{cite.ahhv2001}{2001}), \hyperlink{cite.abbgh2005}{Aghion et~al.} (\hyperlink{cite.abbgh2005}{2005}) and \hyperlink{cite.aa2012}{Acemoglu and Akcigit} (\hyperlink{cite.aa2012}{2012}), in the form of \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}), whose interest-rate mechanism \hyperlink{cite.klms2021}{Kroen et~al.} (\hyperlink{cite.klms2021}{2021}) test on firm-level data. The cases $p=1$ and $p=0$ are the quick and slow catch-up regimes of \hyperlink{cite.aa2012}{Acemoglu and Akcigit} (\hyperlink{cite.aa2012}{2012}); \hyperlink{cite.aai2026}{Akcigit et~al.} (\hyperlink{cite.aai2026}{2026}) let the size of a follower's step be random. \hyperlink{cite.akcigitates2023}{Akcigit and Ates} (\hyperlink{cite.akcigitates2023}{2023}) explain declining business dynamism with a step-by-step model in which a follower's success closes the whole gap with a constant probability and knowledge diffusion lets a follower catch up at once; they find that falling interest rates are unlikely to have played a dominant role. \hyperlink{cite.abbkl2023}{Aghion et~al.} (\hyperlink{cite.abbkl2023}{2023}) explain falling growth and rising rents in a model with leapfrogging innovations. Leapfrogging has a long history in the theory of patent races (\hyperlink{cite.fgst1983}{Fudenberg et~al.}, \hyperlink{cite.fgst1983}{1983}), and the question of whether an asymmetric duopoly tends to widen or close its gap goes back to \hyperlink{cite.bhv1993}{Budd et~al.} (\hyperlink{cite.bhv1993}{1993}). \hyperlink{cite.jokim2026}{Jo and Kim} (\hyperlink{cite.jokim2026}{2026}) combine quality-ladder and step-by-step innovation in discrete time, with rivals who displace incumbents by building on lagged technology; they do not study the limit $r\to0$. On the side of methods, our limits $r\to0$ are vanishing-discount limits; for finite zero-sum stochastic games such limits go back to \hyperlink{cite.mn1981}{Mertens and Neyman} (\hyperlink{cite.mn1981}{1981}). Our certificates use the interval Newton operator of \hyperlink{cite.krawczyk1969}{Krawczyk} (\hyperlink{cite.krawczyk1969}{1969}), the existence test of \hyperlink{cite.moore1977}{Moore} (\hyperlink{cite.moore1977}{1977}) and interval slopes (\hyperlink{cite.krawczykneumaier1985}{Krawczyk and Neumaier}, \hyperlink{cite.krawczykneumaier1985}{1985}; \hyperlink{cite.neumaier1990}{Neumaier}, \hyperlink{cite.neumaier1990}{1990}). Relative to \hyperlink{cite.cgl2021}{Chikis et~al.} (\hyperlink{cite.cgl2021}{2021}), who compute and estimate the model with a bounded gap, we replace simulations with theorems and certificates, and show where the low-rate floor lives: at fixed $p$ in the inner limit $r\to0$, not uniformly along rays $r=\theta p$. We did not find an earlier statement of a floor on low-rate growth that is uniform in the probability of radical catch-up, or of a boundary-layer limit on the ray $r=\theta p$.
+
+\section{The model}\label{sec:model}
+
+\paragraph{Markets and profits.} There is a continuum of markets. Each is a Bertrand duopoly with CES demand inside the market (elasticity $\sigma>1$) and Cobb--Douglas demand across markets. The state of a market is the productivity gap $s\in\{0,1,2,\dots\}$ between its two firms, in steps of size $\lambda>1$. Flow profits are $\pi_s$ for the leader and $\pi_{-s}$ for the follower, as in \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}, Lemmas~4.1 and~4.2). We use only that $\pi_{-s}$ is weakly decreasing and convex, that $\pi_s$ is bounded and strictly increasing, that $\pi_\infty>\pi_0\ge\pinf=\lim_s\pi_{-s}\ge0$, and, in the second inequality of Theorem~\ref{thm:rent} only, that joint profit satisfies $\pi_s+\pi_{-s}\ge2\pi_0$. We write $\Delta_\infty=\pi_\infty-\pinf$ and $\delta\pi_s=\pi_{-s}-\pinf\ge0$.
+
+\paragraph{Investment.} Effort $\eta\in[0,\eb]$ costs $C(\eta)$ per unit of time. $C$ is $C^2$ and strictly convex, with $C(0)=C'(0)=0$, $C(\eb)>\pi_\infty$ and $\eb>\kappa$. The baseline is $C(\eta)=c\eta^2/2$. \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}) assume a weakly convex cost in their model (p.~202), prove their limit theorem, Theorem~5.5, under a linear cost (p.~204), and for a quadratic cost report the same limit numerically (p.~214). Our results use strict convexity and $C'(0)=0$ (Proposition~\ref{prop:deep} and Theorem~\ref{thm:U}), so their Theorem~5.5 does not cover our model at $p=0$; what we prove at $p=0$ is Theorem~\ref{thm:p0}. We write $\Cb=C(\eb)$, $\Cs(y)=\max_{e\in[0,\eb]}(ey-C(e))$ for the capped convex conjugate, and $\mathrm{BR}(y)$ for its maximiser; with quadratic cost, $\mathrm{BR}(y)=\min\{\max\{y/c,0\},\eb\}$ and $\Cs(y)=y^2/(2c)$ for $0\le y\le c\eb$.
+
+\paragraph{Transitions.} From a gap $s\ge1$: the leader succeeds at rate $\eta_s$ and the gap rises to $s+1$; diffusion at rate $\kappa\ge0$ lowers it to $s-1$; the follower succeeds at rate $\eta_{-s}$, and its success is incremental ($s\to s-1$) with probability $1-p$ and radical ($s\to0$) with probability $p$. At $s=0$ each firm invests $\eta_0$, and a success moves the market to $s=1$. Firms discount at rate $r>0$. We write $\theta=r/p$. Section~\ref{sec:tie} sets $\kappa=0$; the diffusion rate $\kappa\lnl$ is then zero, and the question there is whether growth on the ray $r=\theta p$ stays of the order of its boundary-layer limit.
+
+\paragraph{Values and equilibrium.} Let $L_s$ and $F_s$ be the leader's and follower's values at gap $s$, and $V_0=L_0=F_0$. A symmetric stationary MPE is a profile of efforts and \emph{bounded} values such that, for $s\ge1$,
+\begin{align*}
+rF_s &= \pi_{-s} - C(\eta_{-s}) + \eta_s(F_{s+1}-F_s) + (\kappa+(1-p)\eta_{-s})(F_{s-1}-F_s) + p\eta_{-s}(V_0-F_s),\\
+rL_s &= \pi_{s} - C(\eta_{s}) + \eta_s(L_{s+1}-L_s) + (\kappa+(1-p)\eta_{-s})(L_{s-1}-L_s) + p\eta_{-s}(V_0-L_s),\\
+rV_0 &= \pi_0 - C(\eta_0) + \eta_0(L_1-V_0) + \eta_0(F_1-V_0),
+\end{align*}
+with each effort a best response: $\eta_s=\mathrm{BR}(\ell_{s+1})$, $\eta_{-s}=\mathrm{BR}(G_s)$ and $\eta_0=\mathrm{BR}(x)$. Here we use the notation
+\[
+\begin{gathered}d_s=F_{s-1}-F_s,\qquad w_s=V_0-F_s,\qquad W_s=p\,w_s,\\ G_s=(1-p)d_s+W_s,\qquad \ell_s=L_s-L_{s-1},\qquad x=L_1-V_0 .\end{gathered}
+\]
+Boundedness is part of the definition: with it, the values are the discounted payoffs of the two firms under the profile, and each firm's effort is optimal against the other's (a bounded solution of the Bellman equation is the value function when $r>0$ and rates are bounded). Every statement about ``every MPE'' below is about this class. $G_s$ is the follower's gain from a success, and $d_1=w_1=V_0-F_1$ is the \emph{tie loss}: what the follower lost when the tie was broken against it. Strict convexity makes best responses single-valued, so every MPE is in pure strategies. The central scalar of the paper is the flow value of a tie net of the worst flow profit,
+\[
+A = rV_0-\pinf .
+\]
+
+\paragraph{Growth.} Let $\mu$ be the stationary distribution of the gap. Growth is the followers' rate of advance,
+\[
+g(r,p)=\lnl\sum_{s\ge1}\mu_s\bigl[\kappa+\eta_{-s}\bigl((1-p)+ps\bigr)\bigr],
+\]
+which for $p=0$ is \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}, Lemma~4.5). The frontier advances at the rate $\lnl\,(2\mu_0\eta_0+\sum_{s\ge1}\mu_s\eta_s)$; Theorem~\ref{thm:flux} shows that the two coincide.
+
+\paragraph{Calibration.} We use $\lambda=1.21$, $\sigma=4$, $\eb=2$, $c\in\{1,3\}$ and, unless stated, $\kappa=0.01$. Then $\pi_0=0.2$, $\pi_1=0.2447$, $\pi_{-1}=0.1617$, $\pi_\infty=1$, $\pinf=0$ and $\kappa\lnl=0.00191$.\footnote{\src{code/tie_floor.py}, output \src{code/tie_floor.out}; profits from \src{code/project/code/lf_solve.py}. The solver holds profits constant beyond gap $300$, where $\pi_{-300}=2.1\times10^{-20}$.} At $c=1$, $\Cb=2$, $\Delta_\infty=1$ and $\bar\beta_F=(\Cb+\Delta_\infty)/\eb=3/2$. Our range $p\le0.05$ contains the calibrated probability of a drastic follower innovation in \hyperlink{cite.akcigitates2023}{Akcigit and Ates} (\hyperlink{cite.akcigitates2023}{2023}), $0.92\%$; the estimate of \hyperlink{cite.cgl2021}{Chikis et~al.} (\hyperlink{cite.cgl2021}{2021}) is higher, $0.28$.
+
+\paragraph{Status labels.} Every statement carries one of these labels. \emph{Proved}: a complete proof is given or sketched in Appendix~\ref{app:proofs}. \emph{Proved, conditional on} a named hypothesis. \emph{Proved, given the tail lemmas}: the proof uses Hypotheses~\ref{hyp:S}, \ref{hyp:T} and~\ref{hyp:M} of Appendix~\ref{app:cert}, which we state with what the programs test and do not prove. \emph{Computer-assisted}: established by an interval-arithmetic computation whose program we name; such results are proved given the tail lemmas, and they are proofs only to the extent that the interval code is correct. \emph{Asymptotic}: a formal derivation. \emph{Numerical}: floating-point computation without enclosures. Where explicit constants of a proved theorem are evaluated by a program in floating point, we say so and name the program.
+
+\paragraph{Notation.} Several letters have a second meaning away from the place where they are introduced, and the context separates them. $\rho$ is the budget factor $1-p+\kappa/\eb$ in Section~\ref{sec:tie}, the shooting residual $\rho(D)$ from Lemma~\ref{lem:shoot} on, and the radius of a box in Appendix~\ref{app:cert}. $S$ is the racing count of Theorem~\ref{thm:T}, and in Appendix~\ref{app:cert} a slope matrix. $K$ is the constant in $r\le Kp^3$ in Section~\ref{sec:lowrate} and the constant of Proposition~\ref{prop:X} in Section~\ref{sec:tie}. $M$ is the exit gap $S+1$ in Section~\ref{sec:tie}, the mass of the atom in Section~\ref{sec:layer} and a supremum in the proof of Theorem~\ref{thm:U}. $f$ is an effort floor in Sections~\ref{sec:every} and~\ref{sec:lowrate} and the follower's scaled value in Section~\ref{sec:layer}. $G$ and $D$ with arguments are the floors of Theorem~\ref{thm:U}; $G_s$ is the follower's gain and $D$ alone the shooting variable. $T$ is the tail ratio of the certificates and $\bar T$ the map of Proposition~\ref{prop:X}; $\lambda$ is the step size and $\lambda_s$ the recursion of Theorem~\ref{thm:T}; $c$ is the cost scale and, in Appendix~\ref{app:cert} only, also the centre of a box.
+
+\section{Results for every equilibrium}\label{sec:every}
+
+\begin{theorem}[Existence and monotone follower values; proved]\label{thm:exist}
+For every $r>0$ and $p\in[0,1]$ a symmetric stationary MPE exists. In every MPE the follower's value is nonincreasing in the gap: $d_s\ge0$ for all $s\ge1$, in particular $V_0\ge F_1$. Moreover $\pinf/r\le F_s\le V_0$ and $L_s\le\pi_\infty/r$, so $A\in[0,\Delta_\infty]$.
+\end{theorem}
+
+For linear cost, \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}) characterise equilibria by investment cut-offs and note (their footnote~6) that all equilibria have this monotone structure when $r$ is small. With radical catch-up, the class with leader values increasing and follower values decreasing need not contain every MPE. In a computed example with $\lambda=4$, $\kappa=1$, $p=0.5$, $r=0.001$ and $\sigma=4$, $c=1$, $\eb=2$, the leader's increments $\ell_s$ are negative from gap $15$ on, because deeper followers invest more and raise the leader's reset hazard (numerical).\footnote{\src{code/extra_numbers.py} $\to$ \src{code/extra_numbers.out}, item~1, with chains of $150$ and $300$ gaps.} In that equilibrium the leader stops investing at gap $14$, so the gaps with negative increments are not reached from the tie; whether a monotone equilibrium exists at these parameters as well we do not know. A linearisation of the deep tail also shows that the selection ``no laggard invests less than the deepest one'' fails deep in the gap whenever $\theta<\kappa/(1-p)$ (asymptotic). None of our results assumes monotone leader values or such a selection.
+
+\begin{proposition}[The deep-laggard law; proved]\label{prop:deep}
+Take any $r>0$, $p\in[0,1]$ and any MPE. Then $F_s\to F_\infty$ and $\eta_{-s}\to e_\infty$ as $s\to\infty$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item If $p>0$, then $A>0$, and the limit gain $G_\infty=W_\infty=p(V_0-F_\infty)$ is the unique root of
+\[
+\Cs(y)+\theta y = A,\qquad \theta=r/p,
+\]
+with $e_\infty=\mathrm{BR}(G_\infty)>0$. For quadratic cost and an interior root, $e_\infty=\sqrt{\theta^2+2A/c}-\theta$.
+\item If $p=0$, then $e_\infty=0$ and $rF_\infty=\pinf$.
+\end{enumerate}
+\end{proposition}
+
+The probability $p$ enters the law only through $\theta$: a smaller $p$ lowers the payoff $p(V_0-F)$ of a radical success but raises the gap $V_0-F$ one for one. As $r\to0$ at fixed $p$, $\theta\to0$ and the deep follower's effort is pinned by $A$ alone.
+
+\begin{lemma}[A floor on effort at the tie; proved]\label{lem:tie}
+In every MPE, let $\underline x(r)$ be the positive root of $(r+\kappa+\eb)x+\Cs(x)=\pi_1-\pi_0$. Then $x=L_1-V_0\ge\underline x(r)$ and, for all $r\le\bar r$ and all $p\in[0,1]$,
+\[
+\eta_0\ \ge\ \underline\eta(\bar r)=\min\{\eb,(C')^{-1}(\underline x(\bar r))\}.
+\]
+\end{lemma}
+
+In the calibration $\underline\eta=0.0221$ at $c=1$ and $0.0074$ at $c=3$ as $\bar r\to0$, and $0.0148$ and $0.0049$ at $\bar r=1$.\footnote{\src{code/tie_floor.py} $\to$ \src{code/tie_floor.out}; the $\bar r\to0$ values also appear in \src{code/project/code/floor_constants.txt}.}
+
+\begin{theorem}[Flux identity; proved]\label{thm:flux}
+In every MPE whose gap chain is positive recurrent with a finite mean gap (by Theorem~\ref{thm:U}(a), every MPE with $p\in(0,1)$),
+\[
+\lnl\Bigl(2\mu_0\eta_0+\sum_{s\ge1}\mu_s\eta_s\Bigr) \;=\; g \;=\; \lnl\Bigl[\kappa(1-\mu_0)+\sum_{s\ge1}\mu_s\bigl(1+(s-1)p\bigr)\eta_{-s}\Bigr].
+\]
+\end{theorem}
+
+For a bounded gap, the identity is equation~(9) of \hyperlink{cite.cgl2021}{Chikis et~al.} (\hyperlink{cite.cgl2021}{2021}); at $p=0$ it is \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}, Lemma~4.5). Theorem~\ref{thm:flux} extends it to the unbounded chain.
+
+The identity holds to a relative error of $6\times10^{-14}$ on all 72 stored equilibria.\footnote{\src{code/project/code/flux_identity.py} $\to$ \src{flux_identity.txt}: maximum relative error $5.95\times10^{-14}$.} It gives a two-line growth floor.
+
+\begin{corollary}[Effort floor; proved]\label{cor:W1}
+In the setting of Theorem~\ref{thm:flux}, let $\underline\eta\le\eta_0$ and $f\le\inf_{s\ge1}\eta_{-s}$. Then
+\[
+g\ \ge\ \lnl\cdot H(\kappa+f),\qquad H(z)=\frac{2\underline\eta\, z}{2\underline\eta+z}.
+\]
+\end{corollary}
+
+\begin{proposition}[A floor on every ray; proved]\label{prop:R}
+For every $\bar r>0$, every $r\le\bar r$ and every $p\in(0,1)$, every MPE has $g\ge\lnl\cdot2\underline\eta(\bar r)\kappa/(2\underline\eta(\bar r)+\kappa)$.
+\end{proposition}
+
+This is Corollary~\ref{cor:W1} with $f=0$. In the calibration the floor is $0.00155$ ($c=1$) and $0.00114$ ($c=3$) as $\bar r\to0$, and $0.00143$ and $0.00095$ at $\bar r=1$.\footnote{\src{code/tie_floor.py} $\to$ \src{code/tie_floor.out}.} It is elementary, uniform in $p$ and in $\theta$, of order $\kappa$, and below $\kappa\lnl$: it rules out growth falling to zero, not growth falling to the diffusion rate.
+
+\begin{theorem}[Rent dissipation; proved]\label{thm:rent}
+In every stationary MPE whose gap chain is positive recurrent with a finite mean gap,
+\[
+g\ \ge\ \frac{\lnl}{2}\,\frac{\eb}{C(\eb)}\bigl(\E_\mu[J]-2\bar v\bigr)\ \ge\ \lnl\,\frac{\eb}{C(\eb)}\bigl(\pi_0-\bar v\bigr),
+\]
+where $J_s=\pi_s+\pi_{-s}$ is joint flow profit and $2\bar v=r\,\E_\mu[L_s+F_s]$ (with $L_0+F_0=2V_0$).
+\end{theorem}
+
+In words: whatever part of joint profit the two firms do not keep on average was spent on R\&D, and R\&D at the frontier is growth.
+
+\section{The low-rate limit at fixed \texorpdfstring{$p$}{p}}\label{sec:lowrate}
+
+\begin{theorem}[A low-rate floor uniform in $p$; proved, constants evaluated by a program]\label{thm:U}
+Assume $C'(0)=0$ and $\pi_0>\pinf\ge0$, and let $p\in(0,1)$, $r>0$ and $\theta=r/p$. Define
+\[A_{dev}(r,p)=\max_{e\in[0,\eb]}\frac{(\pi_0-\pinf)(r+pe)-\eb\,C(e)}{r+pe+\eb},\]
+which is positive and increasing in $r$. For $A>0$ let $y^*(A,\theta)$ be the root of $\Cs(y)+\theta y=A$ and $Y(A,\theta)=\Cs(y^*(A,\theta))$. For $s\ge1$ let $\phi_s(r,p)$ be the root $y\ge0$ of
+\[a_s\,y+\Cs(y)=\pi_{-(s-1)}-\pi_{-s},\qquad a_1=r+\kappa+\eb,\quad a_s=\frac{r+\kappa+\eb}{1-p}\ \ (s\ge2),\]
+and for $Y\ge0$ let $\psi_s(Y,p)$ be the root $y\ge0$ of $\Cs(y)+\frac{\kappa}{1-p}\,y=(Y-\delta\pi_s)^+$. Put
+\[f(A)=\inf_{s\ge1}\mathrm{BR}\bigl(\max\{\phi_s(r,p),\psi_s(Y(A,\theta),p)\}\bigr),\qquad D(A,f)=\frac{\eb}{\Cb}\Bigl(\pi_0-\pinf-A-\frac{\theta\,(\Delta_\infty-A)}{2(\theta+f)}\Bigr),\]
+\[G(r,p)=\lnl\inf_{A\in[A_{dev}(r,p),\Delta_\infty]}\max\bigl\{H(\kappa+f(A)),\,D(A,f(A))\bigr\},\]
+with $H$ as in Corollary~\ref{cor:W1} and $\underline\eta=\underline\eta(r)$ from Lemma~\ref{lem:tie}.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item In every symmetric stationary MPE at $(r,p)$: $A\ge A_{dev}(r,p)$; $\eta_{-s}\ge f(A)>0$ for every $s\ge1$; the gap chain is positive recurrent with finite mean gap; and $g\ge G(r,p)>0$.
+\item For $\bar r>0$ let $\bar f(B)=\inf_{s\ge1}\mathrm{BR}\bigl(\max\{\phi_s(\bar r,p),\psi_s(B,p)\}\bigr)$ and
+\[G^\sharp_{\bar r}(p)=\lnl\inf_{B\in(0,\Delta_\infty]}\max\Bigl\{\frac{2\underline\eta(\bar r)\,(\kappa+\bar f(B))}{2\underline\eta(\bar r)+\kappa+\bar f(B)},\ \frac{\eb}{\Cb}\,(\pi_0-\pinf-B)\Bigr\}.\]
+Then $G^\sharp_{\bar r}(p)>0$ is nonincreasing in $p$, and $\liminf_{r\to0}\inf g(r,p)\ge G^\sharp_{\bar r}(p)$, where the inner infimum is over all MPE at $(r,p)$. Hence $\inf_{p\in(0,\bar p]}\liminf_{r\to0}g(r,p)\ge G^\sharp_{\bar r}(\bar p)>0$ for every $\bar p<1$.
+\item In the calibration with $\bar p=0.05$: $G^\sharp=0.00607$ for $c=1$, which is $3.18$ times $\kappa\lnl$, and $G^\sharp=0.00219$ for $c=3$, which is $1.15$ times $\kappa\lnl$. To five decimal places the values are the same at $\bar r=0$ and $\bar r=10^{-4}$, and for every $p$ from $10^{-9}$ to $0.05$.
+\end{enumerate}
+\end{theorem}
+
+The constants in (c) are evaluated by \src{code/project/code/floor_constants.py} (output \src{floor_constants.txt}); the infimum over an auxiliary variable is bracketed on a grid in the direction that can only lower the reported value. The floor is uniform over equilibria as well as over $p$.
+
+\paragraph{Where the floor bites.} Theorem~\ref{thm:U}(a) at positive $r$ gives $g>\kappa\lnl$ only for $r\le Kp^3$, with $K\approx2.2\times10^{-4}$ at $c=1$ and $K\approx2.3\times10^{-5}$ at $c=3$.\footnote{\src{code/project/code/floor_constants.txt}: $K$ between $2.23\times10^{-4}$ and $2.58\times10^{-4}$ at $c=1$, and between $2.29\times10^{-5}$ and $2.47\times10^{-5}$ at $c=3$, for $p\in\{0.05,0.02,0.005,0.002\}$.} So the floor is a statement about the inner limit $r\to0$ at fixed $p$. Along rays $r=\theta p$ it says nothing, and the scaling limit of Section~\ref{sec:layer} indicates that no floor uniform in $\theta$ exists there (Proposition~\ref{prop:decay}, for the limit problem).
+
+\paragraph{Without leapfrogging.} Theorem~\ref{thm:U} needs $p>0$. At $p=0$ we have no floor of this kind; what we have is a certified enclosure of growth on one branch.
+
+\begin{theorem}[Growth at $p=0$ on a certified branch; computer-assisted, proved given the tail lemmas]\label{thm:p0}
+Let $p=0$, $c=1$, and the other parameters as in the calibration. Given Hypotheses~\ref{hyp:S}, \ref{hyp:T} and~\ref{hyp:M}, there is a continuous family of MPE of the infinite chain, indexed by $r\in[0.0003,0.1]$, which is the only MPE inside an explicit tube of boxes around the floating-point solution, and along it
+\[
+0.0019450\ \le\ g(r,0)\ \le\ 0.0021245 .
+\]
+\end{theorem}
+
+The stored certificate covers $[0.0003,0.1]$ with seven segments, $3{,}290$ intervals and $78$ kinks of the best-response map, with every junction between segments glued; the largest tail ratio is $T\le0.0179$.\footnote{\src{code/project/certificates_p0/check_p0.py} reads the stored certificate files and prints the summary in \src{check_p0.out}. It tests that the intervals cover the range without a gap, that kink pieces come in pairs, the recorded signs and the summaries, and it glues the six junctions between segments again in interval arithmetic. It does not repeat the Krawczyk test or the tail tests of any interval; those are verified by running \src{p0run.py} again.} The numbers $3{,}290$ and $78$ describe the stored run and are not properties of the branch: when the segment $[0.05,0.1]$ was computed a second time, the program gave a valid cover with every junction glued and the same bounds on $g$ and on $T$ over the whole range $[0.0003,0.1]$, but with a different split, $107$ intervals with three kink pairs in place of $128$ intervals with none.\footnote{The saved outputs of the second run are \src{code/second_runs/p0run_r0.05_0.1_second_run.log} and \src{code/second_runs/check_p0_second_run.out}.} On the branch, growth is within $12\%$ of $\kappa\lnl$ over the whole range. The cover stops at $r=0.0003$ because the margin $\underline m$ of Hypothesis~\ref{hyp:S} is $r$ itself at $p=0$. At $32$ of the $78$ kinks of the stored run, those with $r\ge0.00159$, the derivative test certifies $dg/dr>0$;\footnote{\src{code/extra_numbers.py} $\to$ \src{code/extra_numbers.out}, item~7: the smallest of these kinks is at $r=0.0015997$.} this is an observation at those points, not a monotonicity theorem.
+
+\begin{corollary}[The low-rate floor against the certified $p=0$ branch; proved, given Theorem~\ref{thm:p0}]\label{cor:noncommute}
+Let $c=1$. For every $p\in(0,0.05]$ there is $r_p>0$ such that, for $r<r_p$, every MPE at leapfrog probability $p$ grows faster than $2.8$ times the largest growth rate on the certified $p=0$ branch over $r\in[0.0003,0.1]$.
+\end{corollary}
+
+The ratio is $0.00607/0.0021245=2.86$. The corollary does not show that the iterated limits $\lim_{p\to0}\liminf_{r\to0}g$ and $\lim_{r\to0}\lim_{p\to0}g$ differ. That would need the limit of growth at $p=0$ as $r\to0$, and the convergence of equilibrium growth as $p\to0$ at fixed $r$; we prove neither. The $p=0$ side is a branch statement, it inherits the tail lemmas from Theorem~\ref{thm:p0}, and it says nothing about rates below $r=0.0003$.
+
+\begin{theorem}[Hikes from low rates lower growth on certified branches; computer-assisted, proved given the tail lemmas]\label{thm:hike}
+Let $c=1$ and the other parameters as in the calibration. Given Hypotheses~\ref{hyp:S}, \ref{hyp:T} and~\ref{hyp:M}, for each $p\in\{0.05,0.02,0.005,0.002\}$ there is a continuous family of MPE of the infinite chain, indexed by $r\in(0,64p]$, which is the only MPE inside an explicit tube of boxes, and along it growth $g(\cdot,p)$ is strictly decreasing in $r$. The family and $g$ extend continuously to $r=0$.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{The certified hike sign (Theorem~\ref{thm:hike}). Intervals are counted as normal intervals plus the two pieces of each kink pair; $T$ is the largest tail-mass ratio. The enclosures of $g$ at $r=0$ and $r=64p$ are those of the end-point certificates.}\label{tab:hike}
+\small
+\begin{tabular}{@{}lrrrrll@{}}
+\toprule
+$p$ & intervals & kinks & max $dg/dr$ & $T$ & $g(0)$ & $g(64p)$\\
+\midrule
+0.05  & 229 (213+16)      & 8  & $-3.549\times10^{-6}$ & 0.023 & 0.1546972086 & 0.0031114691\\
+0.02  & 487 (457+30)      & 15 & $-2.052\times10^{-5}$ & 0.018 & 0.1475047138 & 0.0031013957\\
+0.005 & 1{,}449 (1{,}385+64) & 32 & $-6.128\times10^{-6}$ & 0.234 & 0.1372495188 & 0.0028029794\\
+0.002 & 3{,}278 (3{,}174+104)& 52 & $-4.410\times10^{-5}$ & 0.446 & 0.1337055672 & 0.0026031625\\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize
+Source: \src{code/project/certificates_p_positive/check_cert.py} applied to \src{cert_p*_N200_T64_inf.json} (output \src{check_cert.out}); end-point enclosures from \src{endpoints.json}. The $g$ columns give the lower ends of the end-point enclosures, truncated to ten decimals; the enclosures are narrower than $4\times10^{-10}$. Max $dg/dr$ is the largest upper end of the derivative enclosures, truncated towards zero.
+\end{table}
+
+Table~\ref{tab:hike} gives the details, and Figure~\ref{fig:cert} plots the certified enclosures. Three qualifications apply. Uniqueness holds only in the tube of certified boxes, so other branches of equilibria are not excluded. At $r=0$ the certified object is a zero of the system in relative values; the model requires $r>0$, we do not prove that this zero is an equilibrium of a model without discounting, and the theorem is stated on $(0,64p]$. And the result covers four values of $p$, not all small $p$. The method, interval Newton tests with slope matrices, an enclosure of the infinite tail, and a gluing argument at the kinks of the best-response map (Theorem~\ref{thm:K} in Appendix~\ref{app:cert}), is described in Appendix~\ref{app:cert}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[width=0.92\textwidth,height=0.5\textwidth,xmin=1e-7,xmax=30,ymin=1.5e-3,ymax=0.25,
+  xlabel={interest rate $r$},ylabel={growth rate $g$},grid=major,grid style={gray!20},
+  tick label style={font=\footnotesize},label style={font=\small},
+  legend style={font=\scriptsize,at={(0.03,0.55)},anchor=west,draw=gray!40},legend cell align=left]
+\addplot[name path=loA,draw=none,forget plot] table[x=r,y=glo]{figures/cert_p0.05.dat};
+\addplot[name path=hiA,draw=none,forget plot] table[x=r,y=ghi]{figures/cert_p0.05.dat};
+\addplot[s1,fill opacity=0.35,draw=none,forget plot] fill between[of=loA and hiA];
+\addplot[s1,thick,forget plot] table[x=r,y=gmid]{figures/cert_p0.05.dat};
+\addplot[name path=loB,draw=none,forget plot] table[x=r,y=glo]{figures/cert_p0.02.dat};
+\addplot[name path=hiB,draw=none,forget plot] table[x=r,y=ghi]{figures/cert_p0.02.dat};
+\addplot[s2,fill opacity=0.35,draw=none,forget plot] fill between[of=loB and hiB];
+\addplot[s2,thick,forget plot] table[x=r,y=gmid]{figures/cert_p0.02.dat};
+\addplot[name path=loC,draw=none,forget plot] table[x=r,y=glo]{figures/cert_p0.005.dat};
+\addplot[name path=hiC,draw=none,forget plot] table[x=r,y=ghi]{figures/cert_p0.005.dat};
+\addplot[s3,fill opacity=0.35,draw=none,forget plot] fill between[of=loC and hiC];
+\addplot[s3,thick,forget plot] table[x=r,y=gmid]{figures/cert_p0.005.dat};
+\addplot[name path=loD,draw=none,forget plot] table[x=r,y=glo]{figures/cert_p0.002.dat};
+\addplot[name path=hiD,draw=none,forget plot] table[x=r,y=ghi]{figures/cert_p0.002.dat};
+\addplot[s4,fill opacity=0.35,draw=none,forget plot] fill between[of=loD and hiD];
+\addplot[s4,thick,forget plot] table[x=r,y=gmid]{figures/cert_p0.002.dat};
+\addplot[name path=loE,draw=none,forget plot] table[x=r,y=glo]{figures/cert_p0.dat};
+\addplot[name path=hiE,draw=none,forget plot] table[x=r,y=ghi]{figures/cert_p0.dat};
+\addplot[s5,fill opacity=0.35,draw=none,forget plot] fill between[of=loE and hiE];
+\addplot[s5,thick,dashed,forget plot] table[x=r,y=gmid]{figures/cert_p0.dat};
+\addlegendimage{s1,thick}\addlegendimage{s2,thick}\addlegendimage{s3,thick}\addlegendimage{s4,thick}\addlegendimage{s5,thick,dashed}
+\legend{$p=0.05$,$p=0.02$,$p=0.005$,$p=0.002$,$p=0$}
+\addplot[ink2,dotted,thick,domain=1e-7:30,samples=2,forget plot]{0.0019062};
+\addplot[ink2,dashdotted,domain=1e-7:30,samples=2,forget plot]{0.00607};
+\node[font=\scriptsize,anchor=south west,ink2] at (axis cs:1.3e-7,0.00193) {$\kappa\ln\lambda$};
+\node[font=\scriptsize,anchor=south west,ink2] at (axis cs:1.3e-7,0.0062) {$G^\sharp$ (Theorem~\ref{thm:U})};
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{Certified enclosures of growth on the certified branches, against $r$ on a log scale (Theorems~\ref{thm:p0} and~\ref{thm:hike}). Shaded bands are the enclosures of $g$ over each certified $r$-interval, so their width includes the variation of $g$ across the interval; lines are midpoints. Solid: $p\in\{0.05,0.02,0.005,0.002\}$ on $(0,64p]$. Dashed: $p=0$ on $[0.0003,0.1]$. Data: \src{code/make_figures.py} from the certificate JSON files.}\label{fig:cert}
+\end{figure}
+
+\section{The boundary layer \texorpdfstring{$r\asymp p$}{r ~ p}}\label{sec:layer}
+
+The floor of Theorem~\ref{thm:U} lives at $r\le Kp^3$. To see what happens when $r$ and $p$ are comparable, we fix $\theta=r/p$, let diffusion scale as $\kappa=k\sqrt p$, and rescale the gap as $z=s\sqrt p$.
+
+\begin{result}[Scaling limit; asymptotic]\label{res:limit}
+Let $p\to0$ with $\theta$ and $k$ fixed, and write $v=\lim pV_0$, $f(z)=\lim pF_s$ and $\ell(z)=\lim pL_s$ at $s=z/\sqrt p$, so that $A\to\theta v$; take $\pinf=0$ and $\pi_\infty=1$ as in the calibration. Formally, the limits solve the following free-boundary problem in the unknowns $(v,z^*,f,\ell)$. On the racing region $0<z<z^*$ both efforts are $\eb$, and
+\[\eb f''-kf'-(\theta+\eb)f=\Cb-\eb v,\qquad \eb\ell''-k\ell'-(\theta+\eb)\ell=\Cb-1-\eb v,\]
+with $f(0)=\ell(0)=v$ and $\ell'(0)+f'(0)=0$ at the tie. On the plateau $z\ge z^*$, $f\equiv f_\infty$ and $\ell\equiv\ell_\infty$, and both firms' efforts equal $e$ (the leader's effort offsets the follower's steps and holds the gap at the plateau edge), where
+\[\theta f_\infty=\Cs(v-f_\infty),\qquad e=\mathrm{BR}(v-f_\infty),\qquad(\theta+e)\,\ell_\infty=1-C(e)+e\,v,\]
+and $f(z^*)=f_\infty$, $f'(z^*)=0$, $\ell(z^*)=\ell_\infty$. The stationary distribution converges to a density $m$ on $(0,z^*)$ and an atom of mass $M$ at $z^*$, with
+\[\eb m''+km'-\eb m=0,\qquad m(z^*)=0,\qquad e\,M=-\eb\,m'(z^*),\qquad\int_0^{z^*}m\,dz+M=1 .\]
+The limit growth rate is $g_{\lim}(\theta,k)=\lnl\bigl(\eb\int_0^{z^*}m\,dz+e\,M\bigr)$. We do not prove convergence, nor existence and uniqueness for the limit problem; we solve it numerically.
+\end{result}
+
+At fixed $(\theta,k)$ we expect $g=g_{\lim}(\theta,k)+O(\sqrt p)$, which we do not prove.
+
+\begin{proposition}[Decay in $\theta$; asymptotic]\label{prop:decay}
+Let $k=0$, $c=1$ and $\eb=2$. Along solutions of the limit problem with $\theta\to\infty$, $A=\theta v\to(\sqrt{65}-7)/4=0.2656$ and $\theta\,g_{\lim}(\theta,0)\to\lnl\,(\sqrt{65}-7)/4=0.0506$. In particular, in the limit problem there is no growth floor uniform in $r/p$.
+\end{proposition}
+
+The expansion is formal (Appendix~\ref{app:proofs}). The solver of the limit problem gives $\theta\,g_{\lim}(\theta,0)=0.05085$, $0.05069$, $0.05063$ and $0.05062$ at $\theta=30$, $10^2$, $10^3$ and $10^4$.\footnote{\src{code/extra_numbers.py} $\to$ \src{code/extra_numbers.out}, item~2.}
+
+\begin{proposition}[Racing near the tie in the limit; proved for the limit problem]\label{prop:GL}
+In any solution $(v,z^*,f,\ell)$ of the limit problem of Result~\ref{res:limit} whose plateau effort is interior, $f>f_p:=(\eb v-\Cb)/(\theta+\eb)$ on $[0,z^*]$, $f$ is strictly decreasing on $[0,z^*)$, and $\ell'(0)>0$.
+\end{proposition}
+
+The proof is a maximum principle closed by the Fenchel--Young inequality. Read back at finite $p$ (an asymptotic reading, not a theorem), it says that the follower's gain diverges like $|f'|/\sqrt p$ across the racing region and that the tie effort is at the cap at small $p$, as it is on every small-$p$ run. Transferring such statements to finite $p$ is what Section~\ref{sec:tie} does, under hypotheses.
+
+\paragraph{The limit against computed equilibria.} At $k=0$ the limit matches the ten stored equilibria to within $0.5\%$. At large $k$ it undershoots, by up to $64\%$ at $k=42$, because on the plateau the leader innovates at rate $e_F(1-p)+\kappa$; the correction $\lnl\,\kappa M$, where $M$ is the mass of the atom at the plateau edge in Result~\ref{res:limit}, is of order $\sqrt p$ at fixed $k$ but dominant when effort is comparable to $\kappa$, and it removes the shortfall.\footnote{\src{code/extra_numbers.py} $\to$ \src{code/extra_numbers.out}, item~3.} With it, the ratio of computed growth to $g_{\lim}+\lnl\,\kappa M$ lies between $0.9788$ and $0.9995$ on all 30 stored small-$p$ equilibria (Figure~\ref{fig:limit}(b)).\footnote{\src{code/project/code/limit_vs_equilibria.py} $\to$ \src{limit_vs_equilibria.txt}; the range is recomputed by \src{code/make_figures.py} (output \src{code/make_figures.out}, to three digits; four digits in \src{code/extra_numbers.out}, item~3).} The limit growth rate itself is tabulated for $25$ values of $\theta$ from $0.001$ to $30$ and $k\in\{0,1,2,5,10,20\}$ (Figure~\ref{fig:limit}(a)); for example $g_{\lim}(0.001,0)=0.1322$ and $g_{\lim}(30,0)=0.0017$.\footnote{\src{code/project/code/limit_table.py} $\to$ \src{limit_table.txt}; the program imports \src{code/project/limit/limit.py}.}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[name=a,width=0.5\textwidth,height=0.42\textwidth,xmin=8e-4,xmax=60,
+  legend style={font=\scriptsize,at={(0.03,0.03)},anchor=south west,draw=gray!40},legend cell align=left,
+  xlabel={$\theta=r/p$},ylabel={$g_{\lim}(\theta,k)$},title={\small (a) limit growth rate},grid=major,grid style={gray!20},
+  tick label style={font=\footnotesize},label style={font=\small}]
+\addplot[s1,thick,mark=*,mark size=1pt] table[x=theta,y=k0]{figures/glim.dat};
+\addplot[s2,thick,mark=square*,mark size=1pt] table[x=theta,y=k2]{figures/glim.dat};
+\addplot[s3,thick,mark=triangle*,mark size=1.3pt] table[x=theta,y=k10]{figures/glim.dat};
+\addplot[s4,thick,mark=diamond*,mark size=1.3pt] table[x=theta,y=k20]{figures/glim.dat};
+\legend{$k=0$,$k=2$,$k=10$,$k=20$}
+\end{loglogaxis}
+\begin{axis}[at={(a.east)},anchor=west,xshift=1.4cm,width=0.48\textwidth,height=0.42\textwidth,
+  xmin=0,xmax=0.14,ymin=0,ymax=0.14,
+  xlabel={$g_{\lim}+\ln\lambda\,\kappa M$},ylabel={computed $g$},title={\small (b) 30 stored equilibria},grid=major,grid style={gray!20},
+  tick label style={font=\footnotesize,/pgf/number format/fixed},label style={font=\small}]
+\addplot[ink2,dotted,thick,domain=0:0.14,samples=2]{x};
+\addplot[only marks,s1,mark=*,mark size=1.6pt] table[x=gcorr,y=geq]{figures/eqlim.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{The boundary layer. (a) The limit growth rate $g_{\lim}(\theta,k)$ for $k\in\{0,2,10,20\}$ (\src{limit_table.txt}); it decays like $1/\theta$ (Proposition~\ref{prop:decay}). (b) Growth in 30 stored equilibria with $p$ from $5\times10^{-7}$ to $5\times10^{-5}$ against the limit with the correction $\lnl\,\kappa M$; the dotted line is the diagonal (\src{limit_vs_equilibria.txt}). Data: \src{code/make_figures.py}.}\label{fig:limit}
+\end{figure}
+
+\section{The tie loss and a conditional dichotomy}\label{sec:tie}
+
+On the ray $r=\theta p$ the computed equilibria have a tie loss of order $1/\sqrt p$: at $k=0$, $c=1$, $\sqrt p\,d_1$ is between $0.845$ and $0.869$ on ten runs, flat in $p$.\footnote{\src{code/project/code/band_on_runs.txt}, Part C; $p$ from $5\times10^{-7}$ to $5\times10^{-5}$.} This section shows what a large tie loss implies, and how far we can go towards proving that it is large. Throughout we use two budget inequalities, proved in Appendix~\ref{app:proofs}: in every MPE, with $\rho=1-p+\kappa/\eb$,
+\begin{equation}\label{eq:BF}
+d_{s+1}\ \ge\ \rho\,d_s-\beta_F,\qquad \beta_F=(\Cb+rV_0-\pinf)/\eb\le\bar\beta_F,
+\end{equation}
+and the follower is at the cap at $s$ whenever $(1-p)d_s\ge c\eb$ (Lemma~\ref{lem:BF}); and, at a gap where the follower is at the cap and $L_s\ge V_0$, the leader is at the cap if $\eb\rho\ell_s-(\pi_\infty-rV_0)\ge\Cb$ (Lemma~\ref{lem:BL}). At the tie, $d_1$ larger than an $O(1)$ constant $d_{bad}=c\eb/2+c(\pi_0-\pinf)/x_{\min}$ forces $x\ge c\eb$, so the tie effort is at the cap (Lemma~\ref{lem:TX}); in the calibration at $c=1$, $d_{bad}\approx10$.
+
+\subsection{From the tie loss to racing and growth}
+
+\begin{theorem}[The tie loss gives the racing region; proved]\label{thm:T}
+Take any MPE with $d_1>d_{bad}$. Let $\delta_1=d_1$, $\delta_{s+1}=\rho\delta_s-\beta_F$, $\lambda_1=d_1+(rV_0-\pi_0+\Cb)/\eb$ and $\lambda_{s+1}=\rho\lambda_s-\beta_L$, with $\beta_L=(\pi_\infty-rV_0-\Cb)^+/\eb$. Let $S$ be the largest integer such that, for every $1\le s\le S$, $(1-p)\delta_s\ge c\eb$ and $\eb\rho\lambda_s-(\pi_\infty-rV_0)\ge\Cb$. Then both firms are at the cap at every gap $1,\dots,S$, and $d_s\ge\delta_s$, $\ell_s\ge\lambda_s>0$ for $s\le S+1$.
+\end{theorem}
+
+The decrement is additive, so the racing width is linear in $d_1$: with $r=\theta p$, $\kappa=0$ and $\sqrt p\,d_1\ge\xi$, the width is $S\sqrt p\ge \xi/\max\{\bar\beta_F,\bar\beta_L\}-O(\sqrt p)$, where $\bar\beta_L=(\Delta_\infty-\Cb)^+/\eb$, which is $0$ at $c=1$; the width is then $2\xi/3$. On 40 stored runs, $S$ computed from the run's own $d_1$ is $64\%$ to $83\%$ of the observed racing width.\footnote{\src{code/project/code/racing_width.py} $\to$ \src{racing_width.txt}, Part 1.}
+
+\begin{proposition}[The leader races wherever the follower does; proved]\label{prop:L}
+Suppose $\Cb>\Delta_\infty$, $p\le(\Cb-\Delta_\infty)/(2\Cb)$ and $x\ge c\eb$. Then in every MPE, whenever the follower is at the cap at gaps $1,\dots,M-1$, so is the leader, and $\ell_s\ge c\eb$ for $1\le s\le M$. In the calibration the conditions read $c>1/2$ and, at $c=1$, $p\le1/4$.
+\end{proposition}
+
+The tie-loss hypothesis we work with is the following.
+
+\begin{hypothesis}[D1$(\xi)$]
+In the MPE considered, $\sqrt p\,d_1\ge\xi$.
+\end{hypothesis}
+
+\begin{corollary}[An explicit small-$p$ threshold; proved, conditional on D1$(\xi)$]\label{cor:T2}
+Let $k=0$, $c=1$, $\theta\in[1/16,1]$ and $\varepsilon\in(0,1)$, and suppose D1$(\xi)$. Define $\delta_s=(1-p)^{s-1}\xi/\sqrt p-(s-1)\bar\beta_F$; $S(p)$, the largest $S$ with $(1-p)\delta_s\ge c\eb$ for all $s\le S$; $G_{lo}(p)=\xi^2/(2(\bar\beta_F+\xi\sqrt p))-\xi\sqrt p$; $s_1(p)$, the least $s_1$ with $\delta\pi_{s_1}\le\varepsilon\,G_{lo}(p)/16$; and $d_{bad}(p)=c\eb/2+c(\pi_0-\pinf)/x_{\min}(p)$, with $x_{\min}(p)$ the root of $x^2/(2c)+(p+\eb)x=\pi_1-\pi_0$. If $\xi/\sqrt p>d_{bad}(p)$ and $s_1(p)\le S(p)$, then
+\[
+g\ \ge\ \lnl\cdot\frac{2\eb f}{2\eb+f},\qquad f=\mathrm{BR}\bigl((1-\varepsilon)G_{lo}(p)\bigr).
+\]
+Both conditions are monotone in $p$, so they hold on an interval $(0,p_0(\xi)]$, and the floor at $p_0$ holds for every $p\le p_0(\xi)$.
+\end{corollary}
+
+\begin{table}[t]
+\centering
+\caption{Corollary~\ref{cor:T2} on the box $k=0$, $c=1$, $\theta\in[1/16,1]$, with $\varepsilon=0.1$. Each row assumes D1$(\xi)$ in the MPE considered, at each $p\le p_0$. $g_{\lim}=0.0467$ is the smallest limit growth rate on a five-point $\theta$ grid of the box.}\label{tab:T2}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\xi$ & $p_0(\xi)$ & $S=s_1$ at $p_0$ & floor for all $p\le p_0$ & floor$/g_{\lim}$ & limit floor$/g_{\lim}$\\
+\midrule
+0.20 & $7.0\times10^{-6}$ & 50 & 0.00219 & 0.047 & 0.049\\
+0.30 & $2.0\times10^{-5}$ & 44 & 0.00488 & 0.105 & 0.110\\
+0.50 & $7.9\times10^{-5}$ & 37 & 0.01326 & 0.284 & 0.301\\
+0.70 & $2.1\times10^{-4}$ & 32 & 0.02525 & 0.541 & 0.579\\
+0.85 & $3.4\times10^{-4}$ & 30 & 0.03637 & 0.779 & 0.840\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Source: \src{code/project/code/small_p_threshold.py}, Part 2 $\to$ \src{small_p_threshold_part2.txt}. The constants are evaluated in floating point, $p_0$ by bisection on the two monotone conditions.
+\end{table}
+
+Table~\ref{tab:T2} evaluates the corollary. On the computed runs $\sqrt p\,d_1\approx0.85$, so under D1$(0.85)$ the floor is $78\%$ of $g_{\lim}$ for every $p\le3.4\times10^{-4}$. D1 itself is not proved; the rest of this section reduces it to two O(1) statements.
+
+\subsection{The converse direction}
+
+\begin{proposition}[From the tie loss to the tie value; proved]\label{prop:Y}
+Let $c=1$, any $k\ge0$ and any $\theta$. If $\sqrt p\,d_1\ge\xi$ in an MPE, then $G_\infty\ge G_{lo}(p)$ and $A\ge\Cs(G_{lo})+\theta G_{lo}$. In the limit $G_{lo}\to\xi^2/3$.
+\end{proposition}
+
+The other direction needs more structure. Let $k=0$, $c=1$, $\theta\le1$ and $p\le1/4$, take an MPE with $d_1>d_{bad}(p)$, and let $S$ be as in Corollary~\ref{cor:T2} with $\xi/\sqrt p$ replaced by $d_1$. Put $A'=A-\delta\pi_{S+1}$, pick $\bar W\in(0,G_\infty(A'))$ with $A'>\theta\bar W$ and $\gamma_0:=0.919-(1+\theta/2)\bar W>0$, where the constant $0.919$ is a lower bound for $1-\pi_{-1}/2=0.9191$ in the racing identity $d_{s+1}=(1-p)d_s-[1+A/2-\delta\pi_s/2-(1+\theta/2)W_s]$, which holds at every gap where both firms are at the cap, and does not depend on $\theta$. Let $\hat G=\sqrt{2(A'-\theta\bar W)}$, $\bar T(g)=\bar W(1+\theta/2)-A'/2+g^2/4$, $n^*$ the least $n\ge1$ with $\bar T^n(2)<\hat G$, and
+\[
+K=\max_{0\le j<n^*}\frac{R-b(1-a^j)/(1-a)}{a^j},\qquad R=\frac{\Cb+\Delta_\infty-A}{\hat G(1-p)},\quad a=\frac{\hat G(1-p)}{\eb},\quad b=\frac{1+A}{2}.
+\]
+
+\begin{proposition}[An excluded band of tie losses; proved]\label{prop:X}
+In this setting, if
+\[
+(\mathrm{H}_K')\qquad (1-p)^{d_1/\gamma_0+1}\bigl(d_1+(1+A)S/2\bigr)\ \ge\ K,
+\]
+then $y=\sqrt p\,d_1$ satisfies $y^2/\gamma_0+\sqrt p\,y+2pn^*/(1-p)\ge\bar W$.
+\end{proposition}
+
+The proof keeps the leader at the cap for $n^*$ gaps past the follower's exit, using a leader slope of at least $K$, and derives a contradiction from the descent of the follower's gain under the map $\bar T$ (Lemmas~\ref{lem:Xp} and~\ref{lem:K}). Because the run's own $d_1$ enters (H$_K'$), Proposition~\ref{prop:X} does not certify the $1/\sqrt p$ order; what it shows is that $d_1$ cannot lie in a band between a constant of order $1/A$ and a multiple of $1/\sqrt p$. On the ten $k=0$, $c=1$ runs, (H$_K'$) holds at the computed $p$ and the proposition certifies $\sqrt p\,d_1\ge0.44$ to $0.46$, against actual values $0.85$ to $0.87$.\footnote{\src{code/project/code/band_on_runs.py} $\to$ \src{band_on_runs.txt}, Part B.}
+
+\begin{theorem}[Tie loss and tie value on the box; proved]\label{thm:Z}
+Let $k=0$, $c=1$, $\theta\in[1/16,1]$ and $A_{\min}>0$. Along $p\to0$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item if $\sqrt p\,d_1\ge\xi$, then $A\ge\xi^4/18+\theta\xi^2/3-O(\sqrt p)$ (Proposition~\ref{prop:Y}; no further hypothesis);
+\item if $A\ge A_{\min}$, $d_1>d_{bad}(p)$, and (H$_K'$) holds with $\bar W=G_\infty(A_{\min})/2$ admissible in the sense of Proposition~\ref{prop:X}, then $\liminf\sqrt p\,d_1\ge\xi_X:=\sqrt{\gamma_0\bar W}>0$ with $\gamma_0=0.919-(1+\theta/2)\bar W$ (Proposition~\ref{prop:X}).
+\end{enumerate}
+Part (ii) is not the converse of part (i): (H$_K'$) involves $d_1$ and fails when $d_1$ stays bounded.
+\end{theorem}
+
+The two maps do not close into a fixed point; their composition shrinks both quantities, so one O(1) anchor is needed, either a lower bound on $A$ or a lower bound on $\sqrt p\,d_1$.
+
+\subsection{The band on whole parameter boxes}
+
+Fix $\bar W$ instead of $\tau=\bar W/G_\infty(A')$. On an interval $I_m=[a_m,a_{m+1})$ of tie losses on which the racing count $S(d_1)$ equals $m$, where $a_m=(\eb/(1-p)+(m-1)\bar\beta_F)/(1-p)^{m-1}$, every constant of Proposition~\ref{prop:X} is fixed. For each $\bar W$ let $y(\bar W)$ be the positive root of $y^2/\gamma_0+\sqrt p\,y+2pn^*/(1-p)=\bar W$, which is the lower bound on $\sqrt p\,d_1$ that Proposition~\ref{prop:X} gives, and let $d^*(\bar W)$ be the least $d_1>d_{bad}(p)$ at which (H$_K'$) holds.
+
+\begin{lemma}[Monotonicity in the tie loss; proved]\label{lem:Mint}
+On $I_m$, at fixed $\bar W$, the constants $A'$, $n^*$, $K$, $\gamma_0$ and the bound $y(\bar W)$ do not depend on $d_1$, and the slope $h(d_1)=(1-p)^{d_1/\gamma_0+1}(d_1+(1+A)m/2)$ is strictly increasing wherever $d_1+(1+A)m/2<\gamma_0/|\ln(1-p)|$.
+\end{lemma}
+
+\begin{lemma}[Monotonicity in the parameters; proved]\label{lem:B}
+Fix $\bar W>0$. Each of $n^*$, $K$, $\gamma_0$, $y$, $h$, $d_{bad}$ and $S(d_1)$ moves in the direction that makes (H$_K'$) easier and $y$ larger when $A$ rises, when $\theta$ falls, when $p$ falls, and, across the breakpoints $a_m$, when $d_1$ rises. In particular, a term of $K$ with a negative numerator can rise with $A$, but it cannot set the maximum, because the $j=0$ term $R$ is positive.
+\end{lemma}
+
+\begin{theorem}[The band on a box; proved, constants evaluated by a program]\label{thm:band}
+Let $k=0$ and $c=1$. Fix $A_{\min}$, $\theta_{\max}\le1$, $p_1\le1/4$ and a finite set of admissible $\bar W$ at the corner $(A_{\min},\theta_{\max},p_1)$, and compute $d^*(\bar W)$ and $y(\bar W)$ there. Then every MPE with $A\ge A_{\min}$, $\theta\in[1/16,\theta_{\max}]$ and $p\le p_1$ has $d_1\notin\bigcup_{\bar W}[d^*(\bar W),y(\bar W)/\sqrt p)$. If $d_{lo}$ is the least $d^*$ and $\xi$ is $\sqrt{p_1}$ times the right end of the connected chain of these intervals at $p_1$, then every such MPE has $d_1\notin[d_{lo},\xi/\sqrt p)$ for every $p\le p_1$.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{The band of Theorem~\ref{thm:band} on boxes $\{A\ge A_{\min},\ 1/16\le\theta\le\theta_{\max},\ p\le p_1\}$, with $400$ values of $\bar W$. Every MPE in the box has $d_1$ outside the stated band.}\label{tab:band}
+\small
+\begin{tabular}{@{}cccc@{\qquad}cccc@{}}
+\toprule
+$A_{\min}$ & $\theta_{\max}$ & $p_1$ & band & $A_{\min}$ & $\theta_{\max}$ & $p_1$ & band\\
+\midrule
+0.05 & 1/16 & $10^{-6}$ & $[42.86,\,0.225/\sqrt p)$ & 0.10 & 1    & $10^{-5}$ & $[23.81,\,0.213/\sqrt p)$\\
+0.05 & 1    & $10^{-6}$ & $[44.83,\,0.126/\sqrt p)$ & 0.20 & 1/16 & $10^{-5}$ & $[11.00,\,0.452/\sqrt p)$\\
+0.10 & 1/16 & $10^{-5}$ & $[22.63,\,0.433/\sqrt p)$ & 0.20 & 1    & $10^{-5}$ & $[11.16,\,0.302/\sqrt p)$\\
+0.10 & 1/4  & $10^{-5}$ & $[23.00,\,0.303/\sqrt p)$ & & & & \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Source: \src{code/project/code/band_on_boxes.py}, Part D $\to$ \src{band_on_boxes.txt} (all 36 cells for $p_1$ from $10^{-5}$ to $10^{-8}$; the header of Part D reads \texttt{every theta <= theta\_max}, which is what the band computation covers, and the statement keeps $\theta\ge1/16$ for the reason given below). At $A_{\min}=0.05$, $\theta_{\max}=1$ and $p_1=10^{-5}$ nothing is certified. Constants are evaluated in floating point.
+\end{table}
+
+Over the 35 certified cells of Part~D, $A_{\min}\,d_{lo}$ ranges from $2.14$ to $2.49$; at single points $(A,\theta)$ with $p=10^{-6}$ (Part~A) it ranges from $2.15$ to $2.30$. Theorem~\ref{thm:band} holds as stated for $\theta\in(0,\theta_{\max}]$: Proposition~\ref{prop:X} and Lemma~\ref{lem:B} do not use a lower bound on $\theta$, and the constant $0.919$, a lower bound for $1-\pi_{-1}/2$, does not involve $\theta$. We keep $\theta\ge1/16$ in the statement because Corollary~\ref{cor:T2}, and so Theorem~\ref{thm:dich}, need it.
+
+\subsection{The dichotomy}
+
+\begin{theorem}[Growth dichotomy; proved, conditional on (H$_A$)]\label{thm:dich}
+Let $k=0$ and $c=1$. Every MPE in a cell of Table~\ref{tab:dich} that satisfies $A\ge A_{\min}$ has either a bounded tie loss, $d_1<d_{lo}$, or growth at least the stated floor.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{The dichotomy (Theorem~\ref{thm:dich}). Here $p\le\min(p_1,p_0(\xi))$. The last column divides the floor by the smallest limit growth rate on the $\theta$ range of the row: $0.0467$ on $[1/16,1]$, $0.0972$ on $[1/16,1/4]$ and $0.1223$ at $\theta=1/16$.}\label{tab:dich}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$A_{\min}$ & $\theta$ range & $p\le$ & $d_{lo}$ & floor otherwise & share of $\min g_{\lim}$ on the box\\
+\midrule
+0.10 & $[1/16,1]$   & $p_0(0.213)=8.28\times10^{-6}$ & 23.81 & 0.00248$^{*}$ & 5.3\%\\
+0.10 & $[1/16,1/4]$ & $10^{-5}$ & 23.00 & 0.00498 & 5.1\%\\
+0.10 & $\{1/16\}$   & $10^{-5}$ & 22.63 & 0.01003 & 8.2\%\\
+0.20 & $[1/16,1]$   & $10^{-5}$ & 11.16 & 0.00494 & 10.6\%\\
+0.20 & $[1/16,1/4]$ & $10^{-5}$ & 11.03 & 0.00992 & 10.2\%\\
+0.05 & $[1/16,1]$   & $10^{-6}$ & 44.83 & 0.00087 & 1.9\%\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize $^{*}$Value at $p=8.28\times10^{-6}$; the floor of Corollary~\ref{cor:T2} rises as $p$ falls, so it is larger below. Source: \src{code/project/code/band_on_boxes.py}, Part D $\to$ \src{band_on_boxes.txt}, which prints $d_{lo}$, $\xi$, $p_0(\xi)$ and the floor of Corollary~\ref{cor:T2} at $\xi$ for each cell.
+\end{table}
+
+\begin{proof}
+Under $A\ge A_{\min}$, Theorem~\ref{thm:band} leaves either $d_1<d_{lo}$ or $\sqrt p\,d_1\ge\xi$. In the second case Corollary~\ref{cor:T2} at $\xi$, with $p\le p_0(\xi)$, gives the floor.
+\end{proof}
+
+The $\theta=1/16$ row uses $\theta_{\max}=1/16$; it holds at $\theta=1/16$ exactly, because Corollary~\ref{cor:T2} needs $\theta\ge1/16$. With smaller $p_1$ the floors rise: at $A_{\min}=0.1$ and $\theta\in[1/16,1]$, $p_1=10^{-8}$ gives $\xi=0.265$ and a floor of $0.0038$, or $8\%$ of $g_{\lim}(1,0)$. The rows with $A_{\min}=0.20$ are stated for completeness: in the limit problem the tie value exceeds $0.20$ only for $\theta$ above about $0.62$, so on the computed equilibria their hypothesis holds only near $\theta=1$.\footnote{The limit growth rates of the last column of Table~\ref{tab:dich}, the shares and the tie value of the limit problem: \src{code/extra_numbers.py} $\to$ \src{code/extra_numbers.out}, items~2 and~8.} Two things separate Theorem~\ref{thm:dich} from an unconditional growth floor on these boxes, and they are exactly the open problems of Section~\ref{sec:open}: the hypothesis $A\ge A_{\min}$, and the exclusion of the bounded branch $d_1<d_{lo}$.
+
+\subsection{Two identities for the open problems}
+
+\begin{lemma}[Industry value; proved, $\kappa=0$]\label{lem:IV}
+Let $\Sigma_s=L_s+F_s$, so $\Sigma_0=2V_0$. At every gap $s\ge1$,
+\[
+r\Sigma_s=\pi_s+\pi_{-s}-C(\eta_s)-C(\eta_{-s})+\eta_s(\Sigma_{s+1}-\Sigma_s)+\eta_{-s}\bigl[(1-p)(\Sigma_{s-1}-\Sigma_s)+p(\Sigma_0-\Sigma_s)\bigr].
+\]
+\end{lemma}
+
+So $\Sigma$ is the value of a single Markov chain on the gap whose flow is industry profit net of both firms' costs, and $A=r\Sigma_0/2-\pinf$ is the discounted average industry flow along it. Industry profit rises from $0.4$ at the tie to about $1$ deep in the gap, and costs exceed $\Cb$ only where both firms race; a lower bound on $A$ thus follows from a lower bound on the discounted share of time spent beyond the racing region.
+
+The second identity is a shooting map in the tie loss. Let $\kappa=0$ and fix $D>0$, replace the follower's equation at gap $1$ by the constraint $V_0-F_1=D$, solve the remaining equations together with that constraint, and call the solution $v(D)$. Let
+\[
+\rho(D)=rF_1+\eta_1(F_1-F_2)+\eta_{-1}(F_1-V_0)+C(\eta_{-1})-\pi_{-1}\quad\text{at }v(D),
+\]
+the residual of the dropped equation (from gap $1$, an incremental and a radical success both lead to the tie, so their terms merge).
+
+\begin{lemma}[Shooting characterisation; proved, $\kappa=0$]\label{lem:shoot}
+Suppose $v(D)$ exists. Then $v(D)$ is an MPE if and only if $\rho(D)=0$. Along a continuous branch $D\mapsto v(D)$, the MPEs that lie on the branch are exactly the zeros of $\rho$.
+\end{lemma}
+
+\begin{remark}[The small-$D$ end; the inequality is proved, $\kappa=0$]\label{rem:smallD}
+The follower's equation at gap $1$ reads $rV_0-r\,d_1=\pi_{-1}+\Cs(d_1)-\eta_1d_2$. Hence, with $A(D)=rV_0-\pinf$ evaluated at $v(D)$,
+\[\rho(D)=\bigl[A(D)-\delta\pi_1-\Cs(D)-rD\bigr]+\eta_1d_2 .\]
+In an MPE $d_2\ge0$, so every MPE satisfies $A\le\delta\pi_1+\Cs(d_1)+r\,d_1$, and $\rho$ has no zero at a $D$ at which the bracket is positive. The inequality holds for every MPE, on or off a branch. On the boxes of Section~\ref{sec:tie}, where $r\le10^{-5}$ and $\delta\pi_1=0.1617$, an MPE with $d_1<0.06$ has a tie value below $0.164$, and an MPE with $A\ge0.20$ has $d_1\ge0.27$. The inequality says nothing at $A_{\min}=0.10$, which is below $\delta\pi_1$. On the first run of Table~\ref{tab:shoot} (numerical), $A(D)$ is between $0.227$ and $0.229$ at every solved $D\le0.34$, and the bracket is positive at every solved $D\le0.35$ and negative at every solved $D\ge0.37$; at the smallest solved point, $D=0.060$, the bracket is $0.065$ and the term $\eta_1d_2$ is $0.65$.\footnote{\src{code/extra_numbers.py} $\to$ \src{code/extra_numbers.out}, item~5, from the stored output of the shooting map.}
+\end{remark}
+
+\section{Numerical evidence}\label{sec:numerics}
+
+All computations in this section are floating point, on chains truncated at $N$ gaps, and carry the label \emph{numerical}.
+
+\paragraph{The floors against computed equilibria.} On every computed MPE, growth exceeds the explicit function $G(r,p)$ of Theorem~\ref{thm:U}(a) by a wide margin: for example at $c=1$, $p=0.05$, $\theta=1$, computed growth is $0.0496$ against $G=0.00155$.\footnote{\src{code/project/code/floor_constants.py} (second part) $\to$ \src{floor_constants_part2.txt}.} 
+
+\paragraph{The tie value.} At $k=0$ the tie value $A$ is flat in $p$ to three digits and positive on every run: $0.106$ to $0.107$ at $c=1$, $\theta=1/256$; $0.120$ to $0.121$ at $c=1$, $\theta=1/16$; and $0.135$ to $0.136$ at $c=3$, $\theta=1/16$. With $k>0$ it falls, to $0.004$ at $k$ up to $14$.\footnote{\src{code/project/code/band_on_runs.txt}, Part C (runs with $p$ from $5\times10^{-7}$ to $5\times10^{-5}$).} So (H$_A$) with $A_{\min}=0.1$ holds on the $k=0$, $c=1$, $\theta=1/16$ runs, but any proof must degrade with $k$.
+
+\paragraph{Searches for a second equilibrium.} A lazy MPE, with $d_1$ in the range $d_1<2.2/A$ that Theorem~\ref{thm:band} cannot reach, would make (L) false. We looked for one in three ways at $k=0$, $c=1$.
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Damped best-response iteration.} At $p=1.5\times10^{-4}$, $\theta=1/16$, seven starts with two dampings each all reach the same MPE ($d_1=68.611$, $A=0.11912$).\footnote{\src{code/project/code/best_response_search.py} $\to$ \src{best_response_search.txt}.} This method only finds equilibria that are stable under the iteration.
+\item \emph{Semismooth Newton from scattered starts.} On the same run, with $N=2000$, four of 14 starts (lazy profiles with $D=5$, $10$, $15$ and $20$) converge in 6 to 17 steps, all to the known MPE, with relative distance at most $5.2\times10^{-12}$. The other ten do not converge in 200 steps (final residuals $0.05$ to $10^6$).\footnote{\src{code/project/code/newton_search.py} $\to$ \src{newton_search.txt}.} Newton is not a global method, and starts far from the equilibrium do not converge. So these starts add little beyond continuation from the known MPE, and we do not count them as a separate check.
+\item \emph{The shooting map of Lemma~\ref{lem:shoot}.} Starting at the known MPE, where $\rho=0$, we continue $D$ downward on a geometric grid, counting a solve if its residual is below $10^{-7}$. Table~\ref{tab:shoot} summarises four runs. On every run $\rho$ stays positive below the MPE value, with no sign change, so on the range covered the branch through the computed MPE carries no other MPE, in particular none in the lazy range.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{The shooting map. ``min $\rho$/res.'' is the smallest $\rho$ on the run divided by the largest solve residual on it; ``min $\rho/(r|F_1|)$'' scales $\rho$ by the flow value of the follower at gap $1$. In the last two rows the smallest $\rho$ is attained at the grid point next to the MPE, where $\rho$ vanishes, so those entries reflect the grid spacing.}\label{tab:shoot}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+run ($\theta$, $p$) & MPE $d_1$ & MPE $A$ & $2.2/A$ & $D$ covered & solves & min $\rho$ & min $\rho$/res. & min $\rho/(r|F_1|)$\\
+\midrule
+$1/16$, $1.5\times10^{-4}$ & 68.61 & 0.1191 & 18.5 & 65.6 to 0.060 & 155 & 0.71 & $3.6\times10^{7}$$^{\dagger}$ & 3.1\\
+$1/16$, $1.5\times10^{-5}$ & 219.0 & 0.1205 & 18.3 & 215.4 to 0.050 & 499 & 4.14 & $2.1\times10^{8}$ & 17.7\\
+$1/16$, $5\times10^{-6}$ & 380.1 & 0.1208 & 18.2 & 376.3 to 8.28 & 385 & 8.49 & $2.1\times10^{8}$ & 69.9\\
+$1$, $1.5\times10^{-4}$ & 49.40 & 0.2164 & 10.2 & 48.3 to 0.050 & 299 & 2.83 & $3.5\times10^{8}$ & 13.4\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize $^{\dagger}$The solve residuals are at the level of floating-point noise and differ from one run of \src{shooting_map.py} to the next. The stored output of this run has a largest residual of $9.0\times10^{-10}$, which gives the ratio $7.9\times10^{8}$ printed in \src{rho_scale.out}; a second run of the same command gave $2.0\times10^{-8}$ and the ratio $3.6\times10^{7}$ (saved output \src{code/second_runs/rho_scale_second_run.out}), with all other columns unchanged. We report the smaller ratio. Source: \src{code/project/code/shooting_map.py} $\to$ \src{shooting_*.txt}; summary \src{summary_of_shooting.py} $\to$ \src{summary_of_shooting.txt}; the last column is computed from the stored outputs by \src{code/rho_scale.py} $\to$ \src{code/rho_scale.out}, using $rF_1=A(D)+\pinf-\theta pD$. The $\theta=1$, $k=0$ MPE is stored in \src{code/project/equilibrium_theta1/}.
+\end{table}
+
+The evidence has clear limits, which we list as part of the record.
+\begin{itemize}[leftmargin=2em]
+\item The shooting map follows one branch per run. An MPE on a branch that does not connect to the computed one would not show up.
+\item Coverage has two gaps. The $p=5\times10^{-6}$ run was stopped after $385$ solved points, at $D=8.28$, still inside its lazy range ($2.2/A=18.2$). The $\theta=1/16$, $p=1.5\times10^{-4}$ run fails to solve below $D=0.060$ (the solves at $D=0.0573$ and at three smaller points fail), where $\rho$ is at its smallest ($0.71$) and still falling. A failed solve at the step size used does not show that the branch ends there; Remark~\ref{rem:smallD} says what can be said at that end.
+\item The runs cover $c=1$ and $k=0$ only.
+\item Seventeen of the $72$ stored equilibria, all with $p\le1.5\times10^{-5}$, are the state of the damped iteration when it reached its cap of $99{,}999$ steps; the last change of efforts in them is between $3.5\times10^{-9}$ and $3.4\times10^{-6}$.\footnote{\src{code/extra_numbers.py} $\to$ \src{code/extra_numbers.out}, item~6, from the logs in \src{code/project/equilibria/}.}
+\item A box statement would need the sign of $\rho$ for all $(A,\theta,p)$ in the box, not on a grid.
+\end{itemize}
+
+\section{Open problems}\label{sec:open}
+
+The two statements that separate Theorem~\ref{thm:dich} from an unconditional growth floor are the following. Fix $k=0$, $c=1$ and a box $\mathcal B=\{1/16\le\theta\le\theta_{\max},\ p\le p_1\}$ with $\theta_{\max}\le1$.
+
+\begin{conjecture}[(H$_A$): the tie keeps a positive flow value]\label{conj:HA}
+There is $A_{\min}>0$ such that every MPE with $(\theta,p)\in\mathcal B$ has $A=rV_0-\pinf\ge A_{\min}$.
+\end{conjecture}
+
+\begin{conjecture}[(L): no lazy equilibrium]\label{conj:L}
+Let $A_{\min}$ be as in (H$_A$), and suppose the computation of Theorem~\ref{thm:band} at the corner $(A_{\min},\theta_{\max},p_1)$ certifies a band $[d_{lo},\xi/\sqrt p)$. Then no MPE with $(\theta,p)\in\mathcal B$ and $A\ge A_{\min}$ has $d_1<d_{lo}$ ($d_{lo}\approx2.2/A_{\min}$ in Table~\ref{tab:band}).
+\end{conjecture}
+
+Under (H$_A$) and (L), Theorem~\ref{thm:band} and Corollary~\ref{cor:T2} give, for every MPE with $(\theta,p)\in\mathcal B$ and $p\le p_0(\xi)$, the growth floor of Corollary~\ref{cor:T2} at $\xi$; for $A_{\min}\in\{0.05,0.10,0.20\}$ these are the floors of Table~\ref{tab:dich}. A proof of (H$_A$) alone would make Theorem~\ref{thm:dich} unconditional as a dichotomy. On the computed equilibria with $\theta=1/16$ and $p\le5\times10^{-5}$ the tie value is $0.120$ to $0.121$, and in the limit problem it rises with $\theta$ from $0.121$ at $\theta=1/16$ to $0.222$ at $\theta=1$ (five values of $\theta$; \src{code/extra_numbers.out}, item~2), so $A_{\min}=0.10$ is the case the evidence supports.
+
+\paragraph{Why the band method stops near $d_1\approx2.2/A$ (an estimate).} Proposition~\ref{prop:X} obtains its contradiction by keeping the leader at the cap for $n^*$ gaps past the follower's exit, which needs a leader slope at exit of at least $K$. The constant $K$ is at least its $j=1$ term $(R-b)/a$, which on our grid is about $3/A$ whenever $n^*\ge2$. The leader's slope at the follower's exit is at most about $d_1+(1+A)S/2\approx1.37\,d_1$. So the method cannot work once $1.37\,d_1<3/A$, that is below $d_1\approx2.2/A$. This threshold rests on grid values, not on a proved inequality; the observed $A_{\min}d_{lo}$ of $2.14$ to $2.49$ agrees with it. A proof of (L) therefore needs a different contradiction.
+
+\paragraph{Routes to (L).} Two candidates suggest themselves.
+\begin{enumerate}[leftmargin=2em]
+\item \emph{The follower's loss budget.} The follower's total loss is $\sum_sd_s=w_\infty=G_\infty/p$, of order $1/p$ under (H$_A$) by Proposition~\ref{prop:deep}. Where the leader is at the cap, the one-step loss cannot grow as long as $W_s\le\bar W$: $d_{s+1}\le\max\{1.6,d_s-\gamma_0\}$. So a bounded $d_1$ forces the whole loss of order $1/p$ to build up at gaps where the leader is interior, and there the leader's equation bounds $\ell$. Turning this into a contradiction is open.
+\item \emph{The sign of the shooting residual.} By Lemma~\ref{lem:shoot}, (L) on a branch is $\rho(D)>0$ for $D<2.2/A$. Proving it needs an upper bound on the follower's gap-1 value $F_1$ given only $d_1=D$. Because $F_1$ includes the option to leapfrog, that bound must again control the loss budget of route~1.
+\end{enumerate}
+
+\paragraph{Routes to (H$_A$).} Theorem~\ref{thm:Z} shows that the $1/\sqrt p$ order of the tie loss implies (H$_A$) with an explicit $A_{\min}$, and that (H$_A$) implies the $1/\sqrt p$ order for every equilibrium outside the bounded branch $d_1<d_{lo}$; so the two are equivalent only given (L), and neither can be obtained from the other alone. A direct route goes through Lemma~\ref{lem:IV}: bound below the discounted share of time that the industry chain spends beyond the racing region. When the tie is at the cap, that is when $d_1>d_{bad}\approx10$, (H$_A$) is equivalent to $\Sigma_1-\Sigma_0\ge(\Cb-\pi_0+\pinf+A_{\min})/\eb$, which at $c=1$ reads $\Sigma_1-\Sigma_0\ge0.9+A_{\min}/2$; and in every MPE it reads $\pi_0-\pinf+\Cs(x)-\eta_0d_1\ge A_{\min}$. Two pieces of evidence bear on the size of the task. Let $\omega_0$ be the discounted share of time that the industry chain, started at the tie, spends at the tie, and let the racing share be its discounted share of time at the gaps where the follower is at the cap. On the $k=0$, $c=1$ runs the racing share is $0.12$ to $0.15$; with the mean industry flows of each run held fixed, a racing share of $0.20$ to $0.23$ would bring $A$ to zero. This is an estimate on equilibrium objects, not a necessary condition. And the ratio $\omega_0/\sqrt p$ on the runs depends on $\theta$ ($0.143$ to $0.146$ at $\theta=1/16$, $0.197$ on the one run at $\theta=1$), so a reformulation of D1 in terms of $\omega_0$ is a target, not a reduction.\footnote{\src{code/project/code/industry_chain.py} $\to$ \src{industry_chain.txt}; the run at $\theta=1$ and the racing shares: \src{code/extra_numbers.py} $\to$ \src{code/extra_numbers.out}, item~4.}
+
+\paragraph{Beyond the box.} Our boxes have $k=0$, $c=1$ and $\theta\ge1/16$. With diffusion $k>0$ the tie value falls (Section~\ref{sec:numerics}), so a bound on $A$ must degrade with $k$. At $c<1/2$ the leader's budget has a positive decrement and Proposition~\ref{prop:L} fails; the leader's racing width then comes from Theorem~\ref{thm:T} alone.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Radical catch-up changes the low-rate behaviour of the leader--follower model of \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}), taken here with a strictly convex cost, in a way that can be stated precisely. At fixed $p>0$, low-rate growth is bounded below in every equilibrium, uniformly in $p$, at $3.2$ times the diffusion rate for $c=1$ and $1.15$ times for $c=3$ (Theorem~\ref{thm:U}). At $p=0$, on a certified branch and for $r\in[0.0003,0.1]$, growth stays within $12\%$ of the diffusion rate (Theorem~\ref{thm:p0}, proved given the tail lemmas). So the floor at $p>0$, for $c=1$, is more than $2.8$ times the largest growth rate on that branch, however small $p$ is. Whether growth at $p=0$ converges to the diffusion rate as $r\to0$ in our model with convex costs is not proved here. But the floor lives at $r\le Kp^3$. On rays $r=\theta p$, the growth rate of the boundary-layer limit decays like $1/\theta$ (a formal expansion), and at finite $p$ what we can prove, without diffusion and at $c=1$, is a dichotomy on explicit boxes, conditional on the tie keeping a positive flow value. The two open problems, (H$_A$) and (L), are sharply posed, are supported numerically, and together they would turn the dichotomy into a growth floor. For the policy question that motivated the literature, whether hikes from low rates raise growth, our results say that with radical catch-up the answer depends on where $r$ sits relative to $p$: on the certified branches for four values of $p$, a hike on $(0,64p]$ lowers growth (Theorem~\ref{thm:hike}, proved given the tail lemmas), while at $p=0$ the certified branch suggests the opposite sign at the rates where it can be tested.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved}, for every equilibrium: Theorem~\ref{thm:exist}, Proposition~\ref{prop:deep}, Lemma~\ref{lem:tie}, Theorem~\ref{thm:flux}, Corollary~\ref{cor:W1}, Proposition~\ref{prop:R}, Theorem~\ref{thm:rent} and Theorem~\ref{thm:U}; in Section~\ref{sec:tie}, Theorem~\ref{thm:T}, Propositions~\ref{prop:L}, \ref{prop:Y} and~\ref{prop:X}, Theorem~\ref{thm:Z}, Lemmas~\ref{lem:Mint}, \ref{lem:B}, \ref{lem:IV} and~\ref{lem:shoot}, the inequality of Remark~\ref{rem:smallD}, and Lemmas~\ref{lem:BF} to~\ref{lem:K} of Appendix~\ref{app:proofs}; and the tail-mass bounds of Lemma~\ref{lem:mass}. The constants of Theorem~\ref{thm:U} and of Theorem~\ref{thm:band} are evaluated by programs in floating point, without enclosures. Proposition~\ref{prop:GL} is proved for the limit problem, not for equilibria. \emph{Proved, conditional on a named hypothesis}: Corollary~\ref{cor:T2} on D1$(\xi)$, and Theorem~\ref{thm:dich} on (H$_A$). \emph{Proved, given the tail lemmas}: Theorems~\ref{thm:p0} and~\ref{thm:hike}, Theorem~\ref{thm:K} and, through Theorem~\ref{thm:p0}, Corollary~\ref{cor:noncommute}. The tail lemmas are Hypotheses~\ref{hyp:S}, \ref{hyp:T} and~\ref{hyp:M}; we state them with the conditions that the programs test on every interval, and we do not prove them. \emph{Computer-assisted with interval arithmetic}: the same Theorems~\ref{thm:p0} and~\ref{thm:hike} and Table~\ref{tab:hike}; they hold on the certified branches and to the extent that the interval code is correct. \emph{Formal expansion, confirmed numerically}: Result~\ref{res:limit}, Proposition~\ref{prop:decay} and the first-order correction for diffusion on the plateau. \emph{Only computed}, in floating point: the comparison of the limit with thirty equilibria, the values of the tie value and of the tie loss on the stored equilibria, Tables~\ref{tab:T2} to~\ref{tab:shoot} as far as they report computed equilibria, the numbers in Remark~\ref{rem:smallD}, the three searches of Section~\ref{sec:numerics}, and the example with $\lambda=4$ in Section~\ref{sec:every}. \emph{Conjectures}: (H$_A$) (Conjecture~\ref{conj:HA}) and (L) (Conjecture~\ref{conj:L}).
+
+\textbf{Limits:} The model has two firms in each market, a constant probability of radical catch-up and a strictly convex cost with zero marginal cost at zero effort; Theorem~5.5 of \hyperlink{cite.lms2022}{Liu et~al.} (\hyperlink{cite.lms2022}{2022}) is proved for a linear cost and does not cover this model, and for a convex cost their result is numerical. The floor that is uniform in $p$ bites only for $r\le Kp^3$. The results at $p=0$ and the monotonicity in $r$ at four values of $p$ hold on certified branches, not for every equilibrium, and they rest on three tail lemmas that we state and do not prove. The interval code has not been verified by a proof assistant or by a second implementation, and a few scalar lines of it are not rigorous to the last digit (Appendix~\ref{app:cert}). The stored certificate files record results, not the boxes, so an interval is verified by running the generating program again. The $p=0$ certificate stops at $r=0.0003$; we prove nothing about growth at $p=0$ below that rate, nor about the convergence of equilibria as $p\to0$ at fixed $r$, so we do not prove that the two low-rate limits differ. The boundary-layer limit is a formal derivation: convergence to it, and existence and uniqueness for the limit problem, are not proved. The dichotomy is proved without diffusion, at $c=1$, on explicit boxes with $p\le10^{-5}$, and is conditional on (H$_A$); the exclusion of a bounded tie loss, (L), is open, and the rows with $A_{\min}=0.20$ have a hypothesis that the computed equilibria meet only near $\theta=1$. The numerical evidence covers $c=1$ and $k=0$; seventeen of the $72$ stored equilibria ended at the iteration cap; the shooting map does not solve below $D=0.060$ on its first run; and one entry of Table~\ref{tab:shoot} differs between two runs of the same program. The paper contains no empirical work.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs (Python~3.11 with NumPy, SciPy and mpmath) and their saved outputs, the stored equilibria and the certificate files are at \url{https://github.com/tatashbar/radical-catch-up-low-rate-growth}. Appendix~\ref{app:code} lists the programs by statement, and the file \src{code/README.md} gives the command and the run time of each.\par}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{aa2012}
+Daron Acemoglu and Ufuk Akcigit.
+\newblock Intellectual property rights policy, competition and innovation.
+\newblock \emph{Journal of the European Economic Association}, 10\penalty0
+  (1):\penalty0 1--42, 2012.
+\newblock \doi{10.1111/j.1542-4774.2011.01053.x}.
+
+\bibitem{ahhv2001}
+Philippe Aghion, Christopher Harris, Peter Howitt, and John Vickers.
+\newblock Competition, imitation and growth with step-by-step innovation.
+\newblock \emph{Review of Economic Studies}, 68\penalty0 (3):\penalty0
+  467--492, 2001.
+\newblock \doi{10.1111/1467-937X.00177}.
+
+\bibitem{abbgh2005}
+Philippe Aghion, Nicholas Bloom, Richard Blundell, Rachel Griffith, and Peter
+  Howitt.
+\newblock Competition and innovation: An inverted-{U} relationship.
+\newblock \emph{Quarterly Journal of Economics}, 120\penalty0 (2):\penalty0
+  701--728, 2005.
+\newblock \doi{10.1093/qje/120.2.701}.
+
+\bibitem{abbkl2023}
+Philippe Aghion, Antonin Bergeaud, Timo Boppart, Peter~J. Klenow, and Huiyu Li.
+\newblock A theory of falling growth and rising rents.
+\newblock \emph{Review of Economic Studies}, 90\penalty0 (6):\penalty0
+  2675--2702, 2023.
+\newblock \doi{10.1093/restud/rdad016}.
+
+\bibitem{akcigitates2023}
+Ufuk Akcigit and Sina~T. Ates.
+\newblock What happened to {US} business dynamism?
+\newblock \emph{Journal of Political Economy}, 131\penalty0 (8):\penalty0
+  2059--2124, 2023.
+\newblock \doi{10.1086/724289}.
+
+\bibitem{aai2026}
+Ufuk Akcigit, Sina~T. Ates, and Giammario Impullitti.
+\newblock Innovation and trade policy in a globalized world.
+\newblock \emph{Journal of Political Economy Macroeconomics}, 4\penalty0
+  (2):\penalty0 211--255, 2026.
+\newblock \doi{10.1086/740428}.
+
+\bibitem{bhv1993}
+Christopher Budd, Christopher Harris, and John Vickers.
+\newblock A model of the evolution of duopoly: Does the asymmetry between firms
+  tend to increase or decrease?
+\newblock \emph{Review of Economic Studies}, 60\penalty0 (3):\penalty0
+  543--573, 1993.
+\newblock \doi{10.2307/2298124}.
+
+\bibitem{cgl2021}
+Craig~A. Chikis, Jonathan~E. Goldberg, and J.~David L{\'o}pez-Salido.
+\newblock Do low interest rates harm innovation, competition, and productivity
+  growth?
+\newblock CEPR Discussion Paper 16184, Centre for Economic Policy Research,
+  2021.
+
+\bibitem{cgl2023}
+Craig~A. Chikis, Jonathan Goldberg, and David L{\'o}pez-Salido.
+\newblock A comment on: ``{Low} interest rates, market power, and productivity
+  growth''.
+\newblock \emph{Econometrica}, 91\penalty0 (6):\penalty0 2457--2461, 2023.
+\newblock \doi{10.3982/ECTA20621}.
+
+\bibitem{fgst1983}
+Drew Fudenberg, Richard Gilbert, Joseph Stiglitz, and Jean Tirole.
+\newblock Preemption, leapfrogging and competition in patent races.
+\newblock \emph{European Economic Review}, 22\penalty0 (1):\penalty0 3--31,
+  1983.
+\newblock \doi{10.1016/0014-2921(83)90087-9}.
+
+\bibitem{jokim2026}
+Karam Jo and Seula Kim.
+\newblock Heterogeneous innovations and growth under imperfect technology
+  spillovers.
+\newblock \emph{Journal of Monetary Economics}, 158:\penalty0 103899, 2026.
+\newblock \doi{10.1016/j.jmoneco.2026.103899}.
+
+\bibitem{krawczyk1969}
+Rudolf Krawczyk.
+\newblock {Newton-Algorithmen} zur {Bestimmung} von {Nullstellen} mit
+  {Fehlerschranken}.
+\newblock \emph{Computing}, 4\penalty0 (3):\penalty0 187--201, 1969.
+\newblock \doi{10.1007/BF02234767}.
+
+\bibitem{krawczykneumaier1985}
+R. Krawczyk and A. Neumaier.
+\newblock Interval slopes for rational functions and associated centered forms.
+\newblock \emph{SIAM Journal on Numerical Analysis}, 22\penalty0 (3):\penalty0
+  604--616, 1985.
+\newblock \doi{10.1137/0722037}.
+
+\bibitem{klms2021}
+Thomas Kroen, Ernest Liu, Atif Mian, and Amir Sufi.
+\newblock Falling rates and rising superstars.
+\newblock NBER Working Paper 29368, National Bureau of Economic Research, 2021.
+\newblock \doi{10.3386/w29368}.
+
+\bibitem{lms2022}
+Ernest Liu, Atif Mian, and Amir Sufi.
+\newblock Low interest rates, market power, and productivity growth.
+\newblock \emph{Econometrica}, 90\penalty0 (1):\penalty0 193--221, 2022.
+\newblock \doi{10.3982/ECTA17408}.
+
+\bibitem{lmsreply}
+Ernest Liu, Atif Mian, and Amir Sufi.
+\newblock Response to {Chikis}, {Goldberg}, and {Lopez-Salido} (2023), ``{A}
+  comment on: {Low} interest rates, market power, and productivity growth''.
+\newblock Unpublished note, 2024.
+\newblock Replication code: \doi{10.5281/zenodo.11182430}.
+
+\bibitem{mn1981}
+Jean-Fran{\c{c}}ois Mertens and Abraham Neyman.
+\newblock Stochastic games.
+\newblock \emph{International Journal of Game Theory}, 10\penalty0
+  (2):\penalty0 53--66, 1981.
+\newblock \doi{10.1007/BF01769259}.
+
+\bibitem{moore1977}
+R.~E. Moore.
+\newblock A test for existence of solutions to nonlinear systems.
+\newblock \emph{SIAM Journal on Numerical Analysis}, 14\penalty0 (4):\penalty0
+  611--615, 1977.
+\newblock \doi{10.1137/0714040}.
+
+\bibitem{neumaier1990}
+Arnold Neumaier.
+\newblock \emph{Interval Methods for Systems of Equations}.
+\newblock Cambridge University Press, Cambridge, 1990.
+\newblock \doi{10.1017/CBO9780511526473}.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Proofs and proof sketches}\label{app:proofs}
+
+Where the constants of a proof are evaluated by a program, we name the program. The comments and outputs of the programs use other names for several results; Appendix~\ref{app:code} maps the two.
+
+\paragraph{Theorem~\ref{thm:exist}.} Truncate at gap $N$, so that the leader cannot advance at $N$; a symmetric profile is a point of $[0,\eb]^{2N+1}$. Against a profile, the best-response values are the unique fixed point of a contraction that depends continuously on the profile, so best-response efforts are continuous in it, and Brouwer's theorem gives a symmetric MPE of the truncation (Kakutani's theorem serves for merely convex $C$). Values lie in $[0,\pi_\infty/r]$ and efforts in $[0,\eb]$, so a diagonal subsequence converges pointwise as $N\to\infty$. Each equation at a fixed gap involves only the neighbouring gaps and the tie, and is the same in every truncation with $N>s+1$, so the limit solves the infinite system; with $r>0$ and bounded rates a bounded solution of the Bellman equation is unique and equals the value, so the limit is an MPE. Monotonicity. \emph{Step 1: $F_1\le V_0$.} Let $m=\sup_{s\ge1}F_s$ and suppose $m>V_0$. At a gap with $F_s\ge m-\varepsilon$, both neighbours and $V_0$ are at most $F_s+\varepsilon$, so $G_s\le\varepsilon$ and the follower's equation gives $rF_s\le\pi_{-s}+(2\eb+\kappa)\varepsilon$; hence $rm\le\pi_{-1}\le\pi_0$. If $F_1>V_0$, the tie equation $rV_0=\pi_0+\Cs(x)+\eta_0(F_1-V_0)$ gives $rV_0\ge\pi_0\ge rm\ge rF_1$, a contradiction. \emph{Step 2: $F_s\ge F_{s+1}$.} Fix the leader's efforts $\eta_s$ and the number $V_0$, put $\Lambda=2\eb+\kappa$, and for a bounded sequence $u=(u_s)_{s\ge1}$ with $u_0:=V_0$ let
+\[(Tu)_s=\frac{1}{r+\Lambda}\Bigl[\pi_{-s}+\max_{e\in[0,\eb]}\bigl\{-C(e)+e\bigl((1-p)u_{s-1}+pV_0\bigr)+(\eb-e)u_s\bigr\}+\kappa u_{s-1}+\eta_su_{s+1}+(\eb-\eta_s)u_s\Bigr].\]
+$T$ is monotone and a contraction with modulus $\Lambda/(r+\Lambda)$, and $F$ is its bounded fixed point. If $V_0\ge u_1\ge u_2\ge\cdots$, then $(Tu)_s\ge(Tu)_{s+1}$ for every $s\ge1$: the profit term, the maximand for each $e$ and the term $\kappa u_{s-1}$ are all ordered, and $\eta_su_{s+1}+(\eb-\eta_s)u_s\ge\eb u_{s+1}\ge\eta_{s+1}u_{s+2}+(\eb-\eta_{s+1})u_{s+1}$ whatever the leader's efforts are. Start from the constant sequence $u^0\equiv\pinf/r$, which satisfies $u^0\le F$ and $u^0_1\le V_0$. By monotonicity $T^nu^0\le F$, so $(T^nu^0)_1\le F_1\le V_0$ by Step 1, and by induction every $T^nu^0$ is nonincreasing in $s$. Since $T^nu^0\to F$, $F$ is nonincreasing, and $d_s\ge0$ in every MPE. The value bounds hold because a firm can always choose zero effort and every flow profit is at least $\pinf$, and flow payoffs are at most $\pi_\infty$.
+
+\paragraph{Proposition~\ref{prop:deep}.} $F$ is monotone (Theorem~\ref{thm:exist}) and bounded, so the one-step losses $d_s$ are summable and tend to $0$. The follower's equation can be written $rF_s=\pi_{-s}-\eta_sd_{s+1}+\kappa d_s+\Cs\bigl((1-p)d_s+p(V_0-F_s)\bigr)$. Letting $s\to\infty$ gives $rF_\infty=\pinf+\Cs(p(V_0-F_\infty))$, and writing $rF_\infty=rV_0-\theta\,p(V_0-F_\infty)$ gives the root equation. If $p>0$ and $A=0$, the root is $0$, so $F_\infty=V_0$ and, $F$ being nonincreasing, $d_1=0$. The tie equation then reads $rV_0=\pi_0+\Cs(x)$ with $x>0$ by Lemma~\ref{lem:tie}, so $rV_0>\pi_0\ge\pinf$, which contradicts $A=0$. The quadratic closed form is the root of $y^2/(2c)+\theta y=A$ followed by $e=y/c$.
+
+\paragraph{Lemma~\ref{lem:tie}.} From gap $1$, any follower success and diffusion return the market to the tie, so $rL_1=\pi_1+\Cs(\ell_2)-(\kappa+\eta_{-1})x$. At the tie both firms invest $\eta_0$ with $C'(\eta_0)=x$, so $rV_0=\pi_0+\Cs(x)-\eta_0d_1$. Subtracting, $(r+\kappa+\eta_{-1})x+\Cs(x)=\pi_1-\pi_0+\Cs(\ell_2)+\eta_0d_1\ge\pi_1-\pi_0$, using $\Cs\ge0$ and $d_1\ge0$. Since $\eta_{-1}\le\eb$ and the left side is increasing in $x$, $x\ge\underline x(r)$, and $\underline x$ is decreasing in $r$.
+
+\paragraph{Theorem~\ref{thm:flux}.} Let $Q$ be the generator of the gap chain. Rates are bounded by $\Lambda=2\eb+\kappa$, so $P=I+Q/\Lambda$ is a stochastic matrix with $\mu P=\mu$. For $\phi(s)=s$, $(P\phi)(s)\le\phi(s)+1$, and by Tonelli $\sum_s\mu_s(P\phi)(s)=\sum_s\mu_s\phi(s)<\infty$, so $\sum_s\mu_s(Q\phi)(s)=0$. Writing out $(Q\phi)(s)$, the upward drift $2\eta_0$ at $0$ and $\eta_s$ at $s\ge1$ balances the downward drift $\kappa+(1-p)\eta_{-s}+ps\,\eta_{-s}$, which is the identity. With $p>0$, the moment bound $\sum_ss\mu_s\le2\eb/(pf)$, where $f=\inf_s\eta_{-s}>0$, makes the mean finite.
+
+\paragraph{Corollary~\ref{cor:W1} and Proposition~\ref{prop:R}.} By Theorem~\ref{thm:flux}, $g/\lnl\ge(1-\mu_0)(\kappa+f)$, and by the frontier form $g/\lnl\ge2\underline\eta\mu_0$. The larger of the two is smallest when they are equal, which gives $H(\kappa+f)$. Proposition~\ref{prop:R} takes $f=0$ and $\underline\eta$ from Lemma~\ref{lem:tie}.
+
+\paragraph{Theorem~\ref{thm:rent}.} Let $\Sigma_s=L_s+F_s$ with $\Sigma_0=2V_0$. Then $r\Sigma=J-\mathcal K+Q\Sigma$, where $\mathcal K_s$ is the total cost rate at $s$. Averaging over $\mu$ and using $\mu Q=0$ gives $2\bar v=\E_\mu J-\E_\mu\mathcal K$. Convexity and $C(0)=0$ give $C(e)\le(C(\eb)/\eb)e$, so $\E_\mu\mathcal K\le(C(\eb)/\eb)\E_\mu I$, with $I$ the total effort rate. The frontier form gives $g/\lnl=2\mu_0\eta_0+\sum\mu_s\eta_s$, and the follower form gives $g/\lnl\ge\sum\mu_s\eta_{-s}$; adding, $2g/\lnl\ge\E_\mu I$. The second inequality uses $J_s\ge2\pi_0$.
+
+\paragraph{Theorem~\ref{thm:U}.} (a) \emph{Step 1: $A\ge A_{dev}$.} Let a firm use zero effort at the tie and as leader, and a constant effort $e$ as follower. It leaves the tie only when the rival succeeds, at a rate of at most $\eb$; as follower its flow payoff is at least $\pinf-C(e)$, and it is back at the tie no later than its first radical success, which has rate $pe$. Let $U_0,U_F$ solve $(r+\eb)U_0=\pi_0+\eb U_F$ and $(r+pe)U_F=\pinf-C(e)+pe\,U_0$; then $rU_0-\pinf$ is the ratio in the definition of $A_{dev}$, and where it is nonnegative $U_F\le U_0\le\pi_0/r$, so a slower exit from the tie and an earlier return only raise the payoff. Hence the payoff at the tie is at least $U_0$, and $V_0$, being a best-response value, is at least that; maximise over $e$. The derivative of the ratio in $r$ has the sign of $(\pi_0-\pinf)\eb+\eb C(e)>0$, and $C'(0)=0$ makes the maximum positive at $r=0$. \emph{Step 2: $G_s\ge\phi_s$.} Subtracting the follower's equations at $s-1$ and $s$ (the tie equation for $s=1$) gives $(r+\kappa+\eta_{s-1})d_s+\Cs(G_s)=\pi_{-(s-1)}-\pi_{-s}+\Cs(G_{s-1})+\kappa d_{s-1}+\eta_sd_{s+1}$ for $s\ge2$, and $(r+\kappa+\eta_0)d_1+\Cs(d_1)=\pi_0-\pi_{-1}+\Cs(x)+\eta_1d_2$. The right sides are at least the profit difference; on the left use $\eta\le\eb$ and $d_s\le G_s/(1-p)$ ($G_1=d_1$). \emph{Step 3: $G_s\ge\psi_s(Y)$.} The follower's equation and $d_{s+1}\ge0$ give $rF_s\le\pi_{-s}+\Cs(G_s)+\kappa d_s$, and $rF_s\ge rF_\infty=\pinf+\Cs(G_\infty)=\pinf+Y(A,\theta)$ by Theorem~\ref{thm:exist} and Proposition~\ref{prop:deep}; use $d_s\le G_s/(1-p)$ again. Since $\pi_{-s}$ is decreasing and convex, $\phi_s>0$ wherever $\delta\pi_{s-1}>0$, and $\psi_s(Y)=\psi_\infty(Y)>0$ wherever $\delta\pi_s=0$; and since $\delta\pi_s\to0$, $\psi_s(Y)\ge\psi_\infty(Y/2)>0$ for all large $s$. So the infimum is taken over finitely many positive numbers and one positive lower bound, and $f(A)>0$ because $\mathrm{BR}$ is increasing with $\mathrm{BR}(y)>0$ for $y>0$. \emph{Step 4.} From every gap the chain jumps to $0$ at a rate of at least $pf(A)$, which gives positive recurrence and $\sum_ss\mu_s\le2\eb/(pf(A))$. \emph{Step 5: two floors.} Corollary~\ref{cor:W1} gives $g\ge\lnl\,H(\kappa+f(A))$. For the second, let $M=\sup_s(L_s-V_0)>0$. At a gap where $L_s\ge V_0+M-\varepsilon$ the leader's equation gives $rL_s\le\pi_\infty-p\,\eta_{-s}(L_s-V_0)+(2\eb+\kappa)\varepsilon$, so $rM\le\theta(\pi_\infty-rV_0)/(\theta+f(A))$. With $F_s\le V_0$ this bounds $\bar v$ in Theorem~\ref{thm:rent} by $rV_0+rM/2$, and the theorem gives $g\ge\lnl\,D(A,f(A))$. Both floors increase in $f$; $A$ is not known, so we take the infimum over $A\in[A_{dev},\Delta_\infty]$. (b) For $r\le\bar r$: $\underline\eta(r)\ge\underline\eta(\bar r)$, $\phi_s(r,p)\ge\phi_s(\bar r,p)$ and $A\ge A_{dev}(r,p)\ge A_{dev}(0,p)>0$, so $f(A)$ is bounded away from $0$ uniformly in $r\le\bar r$ and in the equilibrium. As $r\to0$ at fixed $p$, $\theta\to0$, $Y(A,\theta)\to A$ and $\theta/(\theta+f(A))\to0$, uniformly on $[A_{dev}(0,p),\Delta_\infty]$; the $\liminf$ is therefore at least the infimum over $B\in[A_{dev}(0,p),\Delta_\infty]$ of the larger of the two limiting floors, which is at least $G^\sharp_{\bar r}(p)$. As $p$ rises, $a_s$ and $\kappa/(1-p)$ rise, so $\phi_s$, $\psi_s$ and $\bar f$ fall. Near $B=0$ the second floor is close to $(\eb/\Cb)(\pi_0-\pinf)>0$, and elsewhere the first is positive, so $G^\sharp_{\bar r}(p)>0$. (c) is the evaluation by \src{floor_constants.py}.
+
+\paragraph{Lemma~\ref{lem:BF} and Lemma~\ref{lem:BL}.}
+\begin{lemma}[Follower budget]\label{lem:BF}
+In every MPE, at every $s\ge1$, \eqref{eq:BF} holds, and the follower is at the cap at $s$ whenever $(1-p)d_s\ge c\eb$.
+\end{lemma}
+\begin{proof}
+The follower's equation gives $\eta_sd_{s+1}=\pi_{-s}+\Cs(G_s)+\kappa d_s-rF_s$. Use $\Cs(G)\ge\eb G-\Cb$, $G_s\ge(1-p)d_s$, $\pi_{-s}\ge\pinf$ and $rF_s\le rV_0$ to get $\eta_sd_{s+1}\ge\eb(\rho d_s-\beta_F)$. If the right side is negative the claim holds because $d_{s+1}\ge0$; otherwise $\eb d_{s+1}\ge\eta_sd_{s+1}$. The cap statement holds because $\eta_{-s}=\mathrm{BR}(G_s)$.
+\end{proof}
+\begin{lemma}[Leader budget]\label{lem:BL}
+In every MPE, at a gap $s\ge1$ where $\eta_{-s}=\eb$ and $L_s\ge V_0$, $\Cs(\ell_{s+1})\ge\eb\rho\ell_s-(\pi_\infty-rV_0)$. So the leader is at the cap at $s$ if the right side is at least $\Cb$, and then $\ell_{s+1}\ge\rho\ell_s-\beta_L$.
+\end{lemma}
+\begin{proof}
+The leader's equation with $\eta_{-s}=\eb$ reads $\Cs(\ell_{s+1})=rL_s-\pi_s+\eb[(1-p)\ell_s+p(L_s-V_0)]+\kappa\ell_s$. Use $rL_s\ge rV_0$, $p(L_s-V_0)\ge0$ and $\pi_s\le\pi_\infty$. If $\Cs(\ell_{s+1})\ge\Cb$ then $\ell_{s+1}\ge c\eb$ and $\Cs(\ell_{s+1})=\eb\ell_{s+1}-\Cb$.
+\end{proof}
+\begin{lemma}[The tie]\label{lem:TX}
+In every MPE: (a) if $x\ge c\eb$ then $x=d_1+(rV_0-\pi_0+\Cb)/\eb$; (b) $x\ge x_{\min}$, the positive root of $x^2/(2c)+(r+\kappa+\eb)x=\pi_1-\pi_0$; (c) if $d_1>d_{bad}$ then $x\ge c\eb$.
+\end{lemma}
+\begin{proof}
+(a) is the tie equation with both efforts at the cap. (b) is the argument of Lemma~\ref{lem:tie} with $\Cs(x)\le x^2/(2c)$. (c) If $x<c\eb$, the tie efforts are $x/c$ and $rV_0=\pi_0+x^2/(2c)-(x/c)d_1\ge\pinf$, so $x(2d_1-c\eb)<2c(\pi_0-\pinf)$, which with (b) gives $d_1<d_{bad}$.
+\end{proof}
+
+\paragraph{Theorem~\ref{thm:T}.} By Lemma~\ref{lem:TX}, $x\ge c\eb$ and $\ell_1=x=\lambda_1$. Induct on $s\le S$, assuming $d_s\ge\delta_s$ and $\ell_j\ge\lambda_j>0$ for $j\le s$. The follower is at the cap at $s$ by Lemma~\ref{lem:BF}. Since $L_s-V_0=\sum_{j\le s}\ell_j>0$, Lemma~\ref{lem:BL} applies, the leader is at the cap and $\ell_{s+1}\ge\lambda_{s+1}$. Lemma~\ref{lem:BF} gives $d_{s+1}\ge\delta_{s+1}$. Both recursions are increasing in their argument because $\rho>0$.
+
+\paragraph{Proposition~\ref{prop:L}.} Induct on $s<M$. With $\ell_j\ge c\eb$ for $j\le s$, $L_s\ge V_0$, and Lemma~\ref{lem:BL} with $\rho\ge1-p$ and $rV_0\ge\pinf$ gives $\Cs(\ell_{s+1})\ge2\Cb(1-p)-\Delta_\infty\ge\Cb$ by the hypothesis on $p$. So the leader is at the cap, and $\ell_{s+1}\ge c\eb+(\Cb-2p\Cb-\Delta_\infty)/\eb\ge c\eb$.
+
+\paragraph{Corollary~\ref{cor:T2}.} (1) $d_1\ge\xi/\sqrt p>d_{bad}(p)\ge d_{bad}$, since $r\le p$ on the box and $x_{\min}$ falls as $r$ rises; Lemma~\ref{lem:TX}(c) puts the tie at the cap. (2) With $\kappa=0$, $\rho=1-p$ and $\beta_F\le\bar\beta_F$; iterating Lemma~\ref{lem:BF}, $d_s\ge\delta_s$, so the follower is at the cap for $s\le S(p)$. (3) By Theorem~\ref{thm:exist}, $W$ is nondecreasing and $G_\infty=W_\infty$. Summing $d_s\ge\max(\delta_s,0)$ up to $\lceil t/\sqrt p\rceil$ with $t=\xi/(\bar\beta_F+\xi\sqrt p)$ gives $W_\infty\ge G_{lo}(p)$. A comparison result for the deep gaps, valid because $\kappa=0\le(1-p)\theta$, gives $G_s\ge G_\infty-\delta\pi_s/\theta\ge(1-\varepsilon)G_{lo}(p)$ for $s\ge s_1(p)$, using $\theta\ge1/16$. (4) Since $s_1\le S$, steps 2 and 3 cover every gap, so the follower's effort is at least $f$ everywhere and the tie effort is $\eb$; Corollary~\ref{cor:W1} with $\underline\eta=\eb$ and $\kappa=0$ gives the floor. (5) $\xi/\sqrt p$ falls and $d_{bad}(p)$ rises in $p$; $\delta_s$ falls in $p$, so $S(p)$ is nonincreasing; $G_{lo}$ falls in $p$, so $s_1(p)$ is nondecreasing. Hence once the conditions fail they fail for all larger $p$. The corollary uses only the follower half of racing and needs neither Proposition~\ref{prop:L} nor $p\le1/4$.
+
+\paragraph{Proposition~\ref{prop:Y}.} Step 3 of the previous proof uses only Lemma~\ref{lem:BF} (where $\rho\ge1-p$ for every $\kappa\ge0$), $\beta_F\le\bar\beta_F$ and Theorem~\ref{thm:exist}. So $G_\infty\ge G_{lo}$ for every $k$, and Proposition~\ref{prop:deep} gives $A=\Cs(G_\infty)+\theta G_\infty$, which is increasing in $G_\infty$.
+
+\paragraph{Proposition~\ref{prop:X}.} With $\kappa=0$, $c=1$, at a gap where the leader is at the cap and $G_s\le2$, the follower's equation gives
+\begin{equation}\label{eq:X0}
+G_{s+1}=W_s+\tfrac12\bigl(\delta\pi_s+G_s^2/2-A+\theta W_s\bigr).
+\end{equation}
+\begin{lemma}\label{lem:Xp}
+Let $M=S+1$, so that $A'=A-\delta\pi_M$, and let $s\ge M$, with $G_t\le2$ for $s\le t\le s+n^*$ and $W_{s+n^*}\le\bar W$. Then the leader is not at the cap at all of the gaps $s,\dots,s+n^*-1$.
+\end{lemma}
+\begin{proof}
+At every $t\ge M$ with $W_t\le\bar W$, the follower's equation and $d_{t+1}\ge0$ give $\Cs(G_t)\ge A'-\theta\bar W$, so $G_t\ge\hat G$. If the leader were at the cap at $s,\dots,s+n^*-1$, then by \eqref{eq:X0} $G_{t+1}\le\bar T(G_t)$, and since $\bar T$ is increasing with $\bar T(2)<2$, $G_{s+j}\le\bar T^j(2)$, which is below $\hat G$ at $j=n^*$.
+\end{proof}
+\begin{lemma}\label{lem:K}
+Let $t\ge M$ with $W_t\le\bar W$ and $L_t\ge V_0$. Then $\Cs(\ell_{t+1})\ge\hat G(1-p)\ell_t-(\Delta_\infty-A)$. Hence the leader is at the cap at $t,\dots,t+n-1$ whenever $\ell_t\ge K(n)$ and $W$ stays below $\bar W$ on that window.
+\end{lemma}
+\begin{proof}
+In the leader's equation the follower's effort is at least $\hat G$, $p(L_t-V_0)\ge0$, and $rL_t-\pi_t\ge A-\Delta_\infty$. The cap condition is $\Cs(\ell_{t+1})\ge\Cb$, and then $\ell_{t+1}\ge a\ell_t+b$; iterating the affine recursion gives $K(n)$.
+\end{proof}
+\emph{Proof of Proposition~\ref{prop:X}.} Suppose the inequality fails. Lemma~\ref{lem:TX}(c) puts the tie at the cap, and Proposition~\ref{prop:L} ($p\le1/4$) puts the leader at the cap wherever the follower is. By Lemma~\ref{lem:BF} the follower's exit $M_F$ is at least $S+1$. While both race, the follower's equation gives the racing identity
+\[d_{s+1}=(1-p)d_s-\bigl[1+A/2-\delta\pi_s/2-(1+\theta/2)W_s\bigr],\]
+and with $A\ge0$, $\delta\pi_s\le\pi_{-1}$ and $W_s<\bar W$ the bracket is at least $\gamma_0$, so $d_{s+1}\le d_s-\gamma_0$, so $M_F\le d_1/\gamma_0+1$ and $W_{M_F}\le y^2/\gamma_0+\sqrt p\,y<\bar W$. Lemma~\ref{lem:BL} with the leader at the cap gives $\ell_{s+1}\ge(1-p)\ell_s+(1+A)/2$ on the racing gaps, so with $\ell_1=x\ge d_1$, $\ell_{M_F}\ge K$ by (H$_K'$). After the exit, $G_t\le2$ gives $d_t\le2/(1-p)$, so $W$ stays below $\bar W$ for $n^*$ more gaps, and Lemma~\ref{lem:K} keeps the leader at the cap there. This contradicts Lemma~\ref{lem:Xp}.
+
+\paragraph{Lemmas~\ref{lem:Mint} and~\ref{lem:B}, Theorem~\ref{thm:band}.} On $I_m$, $d_1$ enters the constants only through $S=m$, and $\frac{d}{dd_1}\ln h=\ln(1-p)/\gamma_0+1/(d_1+(1+A)m/2)$. Lemma~\ref{lem:B} is a direct reading of the formulas: for instance, as $A$ rises, $A'$ rises, $\bar T$ falls pointwise and $\hat G$ rises, so $n^*$ falls; $R$ falls and $a$, $b$ rise, so every positive term of $K$ falls; as $\theta$ falls, $\hat G$, $\gamma_0$ and $G_\infty$ rise; as $p$ falls, $a$ rises, $R$ falls, $a_m$ falls so $S$ rises, and $d_{bad}(p)$ falls. For Theorem~\ref{thm:band}, fix an MPE in the box and one $\bar W$. By Lemma~\ref{lem:B}, (H$_K'$) at $(d^*(\bar W),\text{corner})$ implies (H$_K'$) at $(d^*(\bar W),A,\theta,p)$, and by Lemma~\ref{lem:Mint} at every larger $d_1$ in the monotone range. Proposition~\ref{prop:X} gives $\sqrt p\,d_1\ge y(\bar W;A,\theta,p)\ge y(\bar W)$. At $p\le p_1$ the left ends are unchanged and the right ends scale by $\sqrt{p_1/p}\ge1$, so a chain connected at $p_1$ stays connected. On every interval used, the band ends below $0.46/\sqrt p\ll\gamma_0/p$, so the monotone range holds. The program \src{band_on_boxes.py} walks the intervals $I_m$ upward from $d_{bad}$, finds the least $d^*$ on each by bisection on the monotone $h$, and takes the union over the grid of $\bar W$.
+
+\paragraph{Lemma~\ref{lem:IV}.} Add the two equations at gap $s$, use $\Cs(\ell_{s+1})=\eta_s\ell_{s+1}-C(\eta_s)$ and $\Cs(G_s)=\eta_{-s}G_s-C(\eta_{-s})$ at the optimal efforts, and use $\ell_{s+1}-d_{s+1}=\Sigma_{s+1}-\Sigma_s$, $d_s-\ell_s=\Sigma_{s-1}-\Sigma_s$ and $W_s-p(L_s-V_0)=p(\Sigma_0-\Sigma_s)$.
+
+\paragraph{Lemma~\ref{lem:shoot}.} At $v(D)$ every equation holds except possibly the follower's at gap $1$, which holds exactly when $\rho(D)=0$; the constraint fixes $d_1=D$.
+
+\paragraph{Proposition~\ref{prop:decay} (sketch).} With $k=0$ the racing equations have the solutions $f=f_p+\alpha\cosh(\omega(z^*-z))$ and $\ell=\ell_p+c_1e^{\omega z}+c_2e^{-\omega z}$, where $\omega^2=(\theta+\eb)/\eb$, $f_p=(\eb v-\Cb)/(\theta+\eb)$ and $\ell_p=(1+\eb v-\Cb)/(\theta+\eb)$. As $\theta\to\infty$ with $A=\theta v$ bounded, the plateau equations give $v-f_\infty\sim A/\theta$, $e\sim A/\theta$, $f_\infty=O(\theta^{-3})$ and $\theta\ell_\infty\to1$, so $\theta\alpha\to\Cb$, $\theta(v-\ell_p)\to A+\Cb-1$ and $\theta(\ell_\infty-\ell_p)\to\Cb$. With $Z=\omega z^*$, the condition $f(0)=v$ becomes $\cosh Z=1+A/\Cb$, and $\ell'(0)+f'(0)=0$ becomes $\Cb-(A+\Cb-1)\cosh Z=\Cb\sinh^2Z$. Eliminating $Z$ gives $(2/\Cb)A^2+(4-1/\Cb)A-1=0$, which at $\Cb=2$ is $A^2+\tfrac72A-1=0$. At $k=0$ the density is $m=(eM/\eb)\sinh(z^*-z)$, so it carries the mass $eM(\cosh z^*-1)/\eb$, of order $e\,(z^*)^2$. Since $z^*\to0$ and $e\to0$, the atom carries all the mass in the limit, $\eb\int_0^{z^*}m\,dz=eM(\cosh z^*-1)$ is of smaller order than $eM$, and $g_{\lim}\sim\lnl\,e\sim\lnl\,A/\theta$. That $A=\theta v$ stays bounded, and that the limit problem has a solution for every large $\theta$, is assumed in this expansion and is what the numerical values above support.
+
+\paragraph{Proposition~\ref{prop:GL} (sketch).} On the racing region the limit value solves a linear second-order equation $\eb f''=kf'+(\theta+\eb)(f-f_p)$, with $f_p$ the plateau benchmark. First, the plateau value exceeds $f_p$: this is equivalent to $\Cs(y)+\Cb>\eb y$, the Fenchel--Young inequality, which is strict because the plateau effort is interior. An interior minimum of $f$ with $f\le f_p$ would then force $f\equiv f_p$ by uniqueness for the linear equation, a contradiction. With $f>f_p$, $h=f'$ satisfies $h'>(k/\eb)h$, so $h(z_0)\ge0$ at some $z_0<z^*$ would give $h(z^*)>0$, contradicting $f'(z^*)=0$. Finally the tie condition $\ell'(0)+f'(0)=0$ gives $\ell'(0)=-f'(0)>0$.
+
+\section{The computer-assisted results}\label{app:cert}
+
+\paragraph{Set-up.} The infinite chain is split into a block of $N=200$ gaps and a tail. On each parameter interval, the augmented finite system, with best-response efforts substituted, is tested for a unique zero in a moving box by the Krawczyk test with slope matrices (\hyperlink{cite.krawczyk1969}{Krawczyk}, \hyperlink{cite.krawczyk1969}{1969}; \hyperlink{cite.moore1977}{Moore}, \hyperlink{cite.moore1977}{1977}; \hyperlink{cite.krawczykneumaier1985}{Krawczyk and Neumaier}, \hyperlink{cite.krawczykneumaier1985}{1985}): for every parameter in the interval, $|Y\Phi(c)|+|I-YS|\rho<\rho$ componentwise, where $c$ is an affine-quadratic predictor, $Y$ an approximate inverse and $S$ ranges over slope matrices. The tail is enclosed by a Newton--Kantorovich argument (Hypotheses~\ref{hyp:S} and~\ref{hyp:T} below), and the mass of each tail gap relative to the gap before it is at most the tail ratio $T$ (Lemma~\ref{lem:mass}). For Theorem~\ref{thm:hike} an enclosure of $dg/dr$ on each interval is certified to be negative. 
+
+\paragraph{What is certified.} The unknown is $z=(rV_0,(L_s-V_0)_{s\le N},(F_s-V_0)_{s\le N},(\mu_s)_{s\le N})$; the gaps beyond $N$ are eliminated by the tail lemmas below. On each parameter interval the program verifies the Krawczyk inequality in interval arithmetic for every $r$ in the interval. Given the tail lemmas, this proves that for each such $r$ the system has exactly one zero in the box $c(r)+[-\rho,\rho]$, and that this zero is the block part of a bounded solution of the infinite system, that is, of an MPE when $r>0$. So a certificate proves the existence and local uniqueness of an exact equilibrium; it is not a bound on a residual. The stored JSON files record, for each interval, its end points, the enclosures of $g$ and $dg/dr$, its kind and the tail constants. They do not record the boxes, the predictors or the matrices $Y$, so an interval can be verified only by running the generating programs again: \src{run_inf.py} for $p>0$ and \src{p0run.py} for $p=0$. The programs \src{check_cert.py} and \src{check_p0.py} test the stored files for consistency: that the intervals cover the parameter range without a gap, that kink pieces come in pairs, that the recorded signs are as claimed, and that summaries, logs and JSON files agree. \src{check_p0.py} also glues the six junctions between the $p=0$ segments again, in interval arithmetic, from the stored checkpoint files; for $p>0$ the checkpoint files are not stored, and the glues inside a run, the junctions of the four segments of the $p=0.002$ certificate and the glues of the end-point certificates are results recorded in the JSON files.
+
+\paragraph{The arithmetic.} The programs assume IEEE double precision with rounding to nearest, and no directed rounding mode is used. In the array code (\src{iv.py}, \src{af2.py} and the certificate modules) every interval operation is computed in that mode and its result is then moved outward by one unit in the last place; matrix products are enclosed with the standard a priori bound on the rounding error of a floating-point product; the profits and $\lnl$ are enclosed with \texttt{mpmath} interval arithmetic at 120 bits. This is not done operation by operation everywhere. Several scalar lines of the routine that bounds the tail mass (\texttt{mass\_tail} in \src{tail.py}) apply one outward step to an expression of two to five floating-point operations, so each of these lines can be off by a few units in the last place, a relative error of about $10^{-15}$, which one outward step does not always cover. The quantities concerned have margins many orders of magnitude larger (for example $T\le0.446$ against the bound $1$), so no reported number depends on it, but those lines are not rigorous to the last digit. The interval code has not been verified by a proof assistant or by a second implementation; Theorems~\ref{thm:p0} and~\ref{thm:hike} are proofs to the extent that it is correct.
+
+\paragraph{The tail lemmas.} Write $x_s=L_s-V_0$, $y_s=F_s-V_0$ and $b=(rV_0,x_N,y_N)$ for the boundary data that the block passes to the tail. The gaps beyond $N$ enter the block system through five quantities: the values $x_{N+1}$ and $y_{N+1}$ as functions of $b$ and $r$, and three ratios, the reset flux of the tail $\varphi=p\sum_{s>N}\mu_s\eta_{-s}/\mu_N$, the tail mass $\psi=\sum_{s>N}\mu_s/\mu_N$, and the growth contribution of the tail $\chi=\sum_{s>N}\mu_s[\kappa+\eta_{-s}(1-p+ps)]/\mu_N$. Profits beyond $N$ are used only through $\pi_s\in[\pi_N,\pi_\infty]$ and $\pi_{-s}\in[\pinf,\pi_{-N}]$, which hold because profits are monotone in the gap (Section~\ref{sec:model}). One of the tail statements we prove in full, the bounds on the three ratios (Lemma~\ref{lem:mass}). The other three we state as hypotheses, each with what the programs test; Hypotheses~\ref{hyp:S} and~\ref{hyp:T} contain the statements that the comments of \src{tail.py} call Lemma~S and Lemma~T, together with three things that the programs use and those comments do not state: the invertibility of the slope operators, which the Newton map of Lemma~T needs; uniqueness in the larger balls (function \texttt{outer\_radius}); and the slope enclosures of \texttt{tail\_slopes}. Hypothesis~\ref{hyp:M} is the statement behind the sensitivity bounds of \texttt{mass\_tail}. We have not written out their proofs, and Theorems~\ref{thm:p0}, \ref{thm:hike} and~\ref{thm:K} and Corollary~\ref{cor:noncommute} are proved given them.
+
+\begin{lemma}[Tail mass; proved]\label{lem:mass}
+Let $\mu$ be the stationary distribution of the gap chain of a profile with $\eta_s\le\eta_{\max}$ for $s\ge N$, $\kappa+(1-p)\eta_{-s}\ge\delta_{\min}>0$ and $\eta_{-s}\le e_{\max}$ for $s>N$, and $T=\eta_{\max}/\delta_{\min}<1$. Then $\mu_{s+1}\le T\mu_s$ for every $s\ge N$, and
+\[0\le\varphi\le\eta_N,\qquad 0\le\psi\le\frac{T}{1-T},\qquad 0\le\chi\le\bigl(\kappa+e_{\max}(1-p+pN)\bigr)\frac{T}{1-T}+e_{\max}\,p\,\frac{T}{(1-T)^2}.\]
+\end{lemma}
+\begin{proof}
+In the stationary distribution the flow out of the set $\{0,\dots,s\}$ equals the flow into it. The only way out is a success of the leader at gap $s$; the ways in are diffusion and an incremental success from gap $s+1$, and a radical success from any gap above $s$. So $\mu_s\eta_s=\mu_{s+1}(\kappa+(1-p)\eta_{-(s+1)})+p\sum_{j>s}\mu_j\eta_{-j}$ for every $s\ge N$. Dropping the last term gives $\mu_{s+1}\le\mu_s\eta_s/\delta_{\min}\le T\mu_s$, hence $\mu_{N+j}\le T^j\mu_N$ and the bound on $\psi$. Dropping the first term at $s=N$ gives the bound on $\varphi$. For $\chi$, use $\mu_{N+j}\le T^j\mu_N$, $\eta_{-s}\le e_{\max}$, $\sum_{j\ge1}T^j=T/(1-T)$ and $\sum_{j\ge1}jT^j=T/(1-T)^2$.
+\end{proof}
+
+In the three hypotheses, $\hat\tau=(\hat x_s,\hat y_s)_{s>N}$ is an approximate tail, a floating-point solution of the chain truncated at a gap $M_0>N$ ($M_0$ between $600$ and $16{,}099$ in the stored runs) and continued as a constant beyond it. A perturbation $(u,v)$ of the tail, with $u_N=v_N=0$, is measured by the four numbers $U=\sup_s|u_s|$, $D_u=\sup_s|u_s-u_{s-1}|$, $V=\sup_s|v_s|$ and $D_v=\sup_s|v_s-v_{s-1}|$, and a ball of radii $R=(R_1,\dots,R_4)$ is the set of perturbations with $(U,D_u,V,D_v)\le R$.
+
+\begin{hypothesis}[Tail lemma S: a structured linear bound]\label{hyp:S}
+Fix a parameter interval, a Krawczyk box for the block and a ball of radii $R$ around $\hat\tau$. Let $\mathcal S$ be the class of linear operators obtained from the tail rows of the system by replacing each derivative of $\mathrm{BR}$ and of $\Cs$ by an arbitrary number in its range over the ball, the box and the interval (any number in $[0,1/c]$ where an effort can cross a clipping bound). Suppose that over the same sets
+\[\underline m=\inf_{s>N}\bigl(r+p\,\eta_{-s}\bigr)>0,\qquad \hat g=\sup_{s>N}\frac{\eta_s}{r+\kappa+\eta_{-s}}<1,\]
+and that the nonnegative $4\times4$ matrix $K_1$ which \src{tail.py} builds from $\underline m$, $\hat g$ and the ranges of the coefficients (functions \texttt{gamma\_matrix} and \texttt{build\_K}) has a positive vector $w$ with $K_1w<w$. Then every operator in $\mathcal S$ is invertible on bounded sequences, and for every bounded $(u,v)$ with image $(f,g)$ under it, $(U,D_u,V,D_v)\le\Gamma\,(\sup_s|f_s|,\sup_s|g_s|)$, where $\Gamma$ is the $4\times2$ matrix computed by \texttt{solve\_gamma}, an entrywise upper bound of $(I-K_1)^{-1}K_0$.
+\end{hypothesis}
+
+On every interval the program tests $\underline m>0$, $\hat g<1$ and $K_1w<w$ in outward-rounded arithmetic and computes $\Gamma$.
+
+\begin{hypothesis}[Tail lemma T: the Newton--Kantorovich step]\label{hyp:T}
+In the setting of Hypothesis~\ref{hyp:S}, let $\varrho=(\varrho_L,\varrho_F)$ bound the residuals of the leader's and the follower's tail rows at $\hat\tau$, for every boundary datum $b$ in the Krawczyk box and every $r$ in the interval, and let $\Theta(R)$ be the $2\times4$ matrix by which \texttt{theta\_matrix} bounds the variation of the coefficients of the tail rows over the ball. If
+\[\Gamma\varrho+\Gamma\,\Theta(R)\,R<R\quad\text{componentwise},\]
+then for every such $b$ and $r$ the tail rows have a bounded solution in the ball of radii $R$ around $\hat\tau$; it is the only bounded solution in any larger ball for which the same inequality holds; and $x_{N+1}$ and $y_{N+1}$ are Lipschitz functions of $(b,r)$ whose slopes lie in the intervals that \texttt{tail\_slopes} computes from $\Gamma$.
+\end{hypothesis}
+
+On every interval the program tests the inequality at the radii $R$ it has found and at the larger radii used for uniqueness, with the residuals enclosed in affine arithmetic over the box and the interval.
+
+\begin{hypothesis}[Slopes of the tail mass]\label{hyp:M}
+In the setting of Lemma~\ref{lem:mass}, suppose in addition that $\eta_{\max}\,\delta_{\max}/(\kappa+e_{\min})^2<1$, where $\delta_{\max}$ bounds $\kappa+(1-p)\eta_{-s}$ from above and $e_{\min}$ bounds $\eta_{-s}$ from below for $s>N$. Then $\varphi$, $\psi$ and $\chi$ are Lipschitz functions of the block variables and of $r$, with the constants $K_\varphi$, $K_\psi$ and $K_\chi$ that \texttt{mass\_tail} computes from the sensitivities of the tail efforts.
+\end{hypothesis}
+
+On every interval the program tests $T<1$ and the second ratio above, and uses the bounds of Lemma~\ref{lem:mass} together with these constants in the Krawczyk and derivative tests. At a junction of two intervals it also tests that the tail of one lies in the tail ball of the other (\texttt{tail\_in\_ball} in \src{run_inf.py}).
+
+\paragraph{Kinks.} Efforts are clipped at $0$ and $\eb$, so the system is only piecewise smooth. Where an effort crosses a clipping bound inside a parameter interval, the interval is split at the crossing and each side is certified with the corresponding forced form of the system.
+
+\begin{theorem}[Kink gluing; proved, given the tail lemmas]\label{thm:K}
+Suppose a chain of intervals covers $[r_0,r_1]$, each either a normal interval passing the Krawczyk and derivative tests or a kink pair passing the crossing conditions (both forced forms of the system are certified on the same overlap interval, the argument of the clipped effort is strictly monotone in $r$ along each of them, its crossing point $r^*$ is localised, and the zero of the first form at $r^*$ lies in the uniqueness box of the second), with consecutive intervals glued by box inclusion (and tail-ball inclusion for the infinite chain). Then there is a continuous branch of zeros of the true system on $[r_0,r_1]$, unique in the union of the certified boxes. If every derivative enclosure is negative, $g$ is strictly decreasing along it.
+\end{theorem}
+
+The key step at a kink is that, for $r$ on one side of the crossing, any true zero in the other side's box would be a zero of that side's forced form, but that zero lies on the wrong side of the kink, where the forced form differs from the true system; so the glued branch is unique in the union of the boxes. The crossing conditions are those tested by \src{run_cert2.py} (method \texttt{cross}). The theorem does not show that the certified branch is the only MPE, and it takes as given the tail lemmas (Hypotheses~\ref{hyp:S}, \ref{hyp:T} and~\ref{hyp:M}), which supply the enclosures and the interval slopes of the tail maps. It also uses that the Krawczyk test with slope matrices applies to the piecewise smooth system: an effort is a clipped linear function of a value difference, the slope of any of its secants lies in $[0,1/c]$, and the slope matrices are formed with that whole range wherever a clipping bound can be crossed (\hyperlink{cite.neumaier1990}{Neumaier}, \hyperlink{cite.neumaier1990}{1990}).
+
+\paragraph{The $p=0$ certificate.} At $p=0$ the certificate is reparametrised by $r$ instead of $\theta$. Success is the Krawczyk test plus the tail nesting check; the derivative test is recorded, and required only at kink pairs. The margin $\underline m$ of Hypothesis~\ref{hyp:S} becomes $r$, which is what stops the cover at $r=0.0003$. Weak kinks are taken through with the slope hull $[0,1/c]$.
+
+\section{Code}\label{app:code}
+
+The comments and the saved outputs of the programs use other names for several results. In them, ``Theorem~U'' is Theorem~\ref{thm:U}; ``Theorem~T'' is Theorem~\ref{thm:T}; ``Lemma~BF'', ``Lemma~BL'' and ``Lemma~TX'' are Lemmas~\ref{lem:BF}, \ref{lem:BL} and~\ref{lem:TX}; ``Corollary~T2'' is Corollary~\ref{cor:T2}; ``Proposition~Y'' and ``Proposition~X$'$'' are Propositions~\ref{prop:Y} and~\ref{prop:X}; ``Lemma~X$'$'' and ``Lemma~K'' are Lemmas~\ref{lem:Xp} and~\ref{lem:K}; ``Lemma~IV'' is Lemma~\ref{lem:IV}. In the certificate programs, ``Lemma~S'' and ``Lemma~T'' are Hypotheses~\ref{hyp:S} and~\ref{hyp:T}. Other names in the comments are intermediate steps that this paper does not number; \src{code/README.md} lists them.
+
+All files are in \src{code/}, and \src{code/README.md} gives the command, the output file and the run time of each program. The programs need Python~3 with NumPy, SciPy and mpmath. Programs in \src{code/project/code/} are run from that folder, except \src{limit_table.py}, which is run from \src{code/project/}.
+\begin{itemize}[leftmargin=*]
+\item Results for every equilibrium: \src{tie_floor.py} (calibration, Lemma~\ref{lem:tie}, Proposition~\ref{prop:R}); in \src{project/code/}, the solver \src{lf_solve.py}, \src{flux_identity.py} (Theorem~\ref{thm:flux} on the stored equilibria) and \src{floor_constants.py} (Theorem~\ref{thm:U}).
+\item Certificates: \src{project/certificates_p0/} with \src{p0run.py}, \src{cert_p0.py} and \src{check_p0.py} (Theorem~\ref{thm:p0}); \src{project/certificates_p_positive/} with \src{run_inf.py}, \src{run_cert2.py}, \src{endpoints.py}, \src{merge_segments.py} and \src{check_cert.py} (Theorem~\ref{thm:hike}, Table~\ref{tab:hike}); the interval library \src{iv.py} and \src{af2.py} and the tail code \src{tail.py} in both folders; \src{make_figures.py} (the data of Figures~\ref{fig:cert} and~\ref{fig:limit}).
+\item The boundary layer: \src{project/limit/limit.py} (solver of the limit problem), \src{project/code/limit_table.py} and \src{limit_vs_equilibria.py} (Result~\ref{res:limit}, Figure~\ref{fig:limit}).
+\item The tie loss: in \src{project/code/}, \src{racing_width.py} (Theorem~\ref{thm:T}, Proposition~\ref{prop:L}), \src{small_p_threshold.py} (Corollary~\ref{cor:T2}, Table~\ref{tab:T2}), \src{band_on_runs.py} (Propositions~\ref{prop:Y} and~\ref{prop:X} on the stored equilibria), \src{band_on_boxes.py} with \src{bounds_lib.py} (Theorems~\ref{thm:band} and~\ref{thm:dich}, Tables~\ref{tab:band} and~\ref{tab:dich}), \src{industry_chain.py} with \src{occupation.py} (Lemma~\ref{lem:IV}), \src{shooting_map.py}, \src{summary_of_shooting.py} and \src{rho_scale.py} (Lemma~\ref{lem:shoot}, Table~\ref{tab:shoot}).
+\item Numerical evidence: \src{project/code/best_response_search.py} and \src{newton_search.py}; the stored equilibria and the program that computed them, \src{project/equilibria/make_equilibria.py}; \src{project/equilibrium_theta1/}.
+\item \src{extra_numbers.py}: the example with $\lambda=4$, Proposition~\ref{prop:decay}, the shares of Table~\ref{tab:dich}, the numbers of Remark~\ref{rem:smallD}, and the other numbers that the footnotes attribute to it.
+\end{itemize}
+
+\end{document}

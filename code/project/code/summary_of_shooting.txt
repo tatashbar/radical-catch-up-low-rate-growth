@@ -1,0 +1,16 @@
+shooting_c1th16k0_p0.00015.txt
+  ../equilibria/eq_c1th16k0_p0.00015.npz  p=0.00015 theta=0.0625  MPE d1=68.6111 A=0.11912  2.2/A=18.47
+  points solved 155, D from 65.56 down to 0.060; failed solves 4
+  rho on that range: min 7.147e-01 at D = 0.060, sign changes 0; A(D) from 0.1191 to 0.2286; tie effort below cap for D < 0.958
+shooting_c1th16k0_p5e-06.txt
+  ../equilibria/eq_c1th16k0_p5e-06.npz  p=5e-06 theta=0.0625  MPE d1=380.0832 A=0.12081  2.2/A=18.21
+  points solved 385, D from 376.32 down to 8.277; failed solves 0
+  rho on that range: min 8.485e+00 at D = 376.324, sign changes 0; A(D) from 0.1208 to 0.2291; tie effort below cap for D < nan
+shooting_th16k0_p1.5e-05.txt
+  ../equilibria/eq_c1th16k0_p1.5e-05.npz  p=1.5e-05 theta=0.0625  MPE d1=219.0179 A=0.12052  2.2/A=18.25
+  points solved 499, D from 215.37 down to 0.050; failed solves 0
+  rho on that range: min 4.141e+00 at D = 0.050, sign changes 0; A(D) from 0.1205 to 0.2334; tie effort below cap for D < 0.979
+shooting_th1k0_p0.00015.txt
+  ../equilibrium_theta1/eq_c1th1k0_p0.00015.npz  p=0.00015 theta=1  MPE d1=49.4032 A=0.21639  2.2/A=10.17
+  points solved 299, D from 48.28 down to 0.050; failed solves 0
+  rho on that range: min 2.826e+00 at D = 48.277, sign changes 0; A(D) from 0.2164 to 0.4040; tie effort below cap for D < 0.893

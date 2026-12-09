@@ -1,0 +1,31 @@
+lnl=0.19062  kappa*lnl=0.00191  pi_0=0.2  pi_1=0.24469
+--- c = 1.0: eta_low(r=0) = 0.02211; Lemma F floors F_1..F_6 at r=0,p=0.05: [0.01895 0.01491 0.01202 0.00954 0.00752 0.00593]
+  G#_rbar(p=1e-09), rbar=0: 0.00607 (= 3.18 x kappa lnl); crossing B=0.1681, f=0.1037
+  G#_rbar(p=1e-09), rbar=0.0001: 0.00607 (= 3.18 x kappa lnl); crossing B=0.1681, f=0.1037
+  G#_rbar(p=0.002), rbar=0: 0.00607 (= 3.18 x kappa lnl); crossing B=0.1681, f=0.1037
+  G#_rbar(p=0.002), rbar=0.0001: 0.00607 (= 3.18 x kappa lnl); crossing B=0.1681, f=0.1037
+  G#_rbar(p=0.005), rbar=0: 0.00607 (= 3.18 x kappa lnl); crossing B=0.1681, f=0.1037
+  G#_rbar(p=0.005), rbar=0.0001: 0.00607 (= 3.18 x kappa lnl); crossing B=0.1681, f=0.1037
+  G#_rbar(p=0.02), rbar=0: 0.00607 (= 3.18 x kappa lnl); crossing B=0.1682, f=0.1037
+  G#_rbar(p=0.02), rbar=0.0001: 0.00607 (= 3.18 x kappa lnl); crossing B=0.1682, f=0.1037
+  G#_rbar(p=0.05), rbar=0: 0.00607 (= 3.18 x kappa lnl); crossing B=0.1682, f=0.1034
+  G#_rbar(p=0.05), rbar=0.0001: 0.00607 (= 3.18 x kappa lnl); crossing B=0.1682, f=0.1034
+  p=0.05: A_dev(0,p)=1.250e-05  f(A_dev)=9.082e-07  G(r,p) > kappa lnl for theta <= 5.564e-07, i.e. r <= 2.782e-08 = 2.226e-04 p^3;  G at theta=1e-3: 0.00155
+  p=0.02: A_dev(0,p)=2.000e-06  f(A_dev)=1.685e-07  G(r,p) > kappa lnl for theta <= 1.032e-07, i.e. r <= 2.064e-09 = 2.580e-04 p^3;  G at theta=1e-3: 0.00155
+  p=0.005: A_dev(0,p)=1.250e-07  f(A_dev)=9.802e-09  G(r,p) > kappa lnl for theta <= 6.007e-09, i.e. r <= 3.004e-11 = 2.403e-04 p^3;  G at theta=1e-3: 0.00155
+  p=0.002: A_dev(0,p)=2.000e-08  f(A_dev)=1.533e-09  G(r,p) > kappa lnl for theta <= 9.394e-10, i.e. r <= 1.879e-12 = 2.348e-04 p^3;  G at theta=1e-3: 0.00155
+--- c = 3.0: eta_low(r=0) = 0.00740; Lemma F floors F_1..F_6 at r=0,p=0.05: [0.00634 0.00498 0.00401 0.00318 0.00251 0.00198]
+  G#_rbar(p=1e-09), rbar=0: 0.00219 (= 1.15 x kappa lnl); crossing B=0.1655, f=0.0413
+  G#_rbar(p=1e-09), rbar=0.0001: 0.00219 (= 1.15 x kappa lnl); crossing B=0.1655, f=0.0413
+  G#_rbar(p=0.002), rbar=0: 0.00219 (= 1.15 x kappa lnl); crossing B=0.1655, f=0.0413
+  G#_rbar(p=0.002), rbar=0.0001: 0.00219 (= 1.15 x kappa lnl); crossing B=0.1655, f=0.0413
+  G#_rbar(p=0.005), rbar=0: 0.00219 (= 1.15 x kappa lnl); crossing B=0.1655, f=0.0412
+  G#_rbar(p=0.005), rbar=0.0001: 0.00219 (= 1.15 x kappa lnl); crossing B=0.1655, f=0.0414
+  G#_rbar(p=0.02), rbar=0: 0.00219 (= 1.15 x kappa lnl); crossing B=0.1655, f=0.0412
+  G#_rbar(p=0.02), rbar=0.0001: 0.00219 (= 1.15 x kappa lnl); crossing B=0.1655, f=0.0412
+  G#_rbar(p=0.05), rbar=0: 0.00219 (= 1.15 x kappa lnl); crossing B=0.1656, f=0.0411
+  G#_rbar(p=0.05), rbar=0.0001: 0.00219 (= 1.15 x kappa lnl); crossing B=0.1656, f=0.0411
+  p=0.05: A_dev(0,p)=4.166e-06  f(A_dev)=1.113e-07  G(r,p) > kappa lnl for theta <= 5.730e-08, i.e. r <= 2.865e-09 = 2.292e-05 p^3;  G at theta=1e-3: 0.00114
+  p=0.02: A_dev(0,p)=6.666e-07  f(A_dev)=1.789e-08  G(r,p) > kappa lnl for theta <= 9.216e-09, i.e. r <= 1.843e-10 = 2.304e-05 p^3;  G at theta=1e-3: 0.00114
+  p=0.005: A_dev(0,p)=4.165e-08  f(A_dev)=1.201e-09  G(r,p) > kappa lnl for theta <= 6.186e-10, i.e. r <= 3.093e-12 = 2.474e-05 p^3;  G at theta=1e-3: 0.00114
+  p=0.002: A_dev(0,p)=6.650e-09  f(A_dev)=1.878e-10  G(r,p) > kappa lnl for theta <= 9.672e-11, i.e. r <= 1.934e-13 = 2.418e-05 p^3;  G at theta=1e-3: 0.00114

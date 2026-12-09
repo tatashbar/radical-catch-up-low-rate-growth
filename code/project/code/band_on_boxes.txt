@@ -1,0 +1,71 @@
+A. Band certified on whole intervals at p = 1e-6: every real d1 in [lo, hi) is excluded
+  A=0.05 th=0.0625: d1 not in [43.05, 224.1) = [43.05, 0.224/sqrt(p)); A*d_lo = 2.15; last S-interval used m=149
+  A=0.05 th=0.2500: d1 not in [43.58, 188.5) = [43.58, 0.189/sqrt(p)); A*d_lo = 2.18; last S-interval used m=125
+  A=0.05 th=1.0000: d1 not in [44.76, 126.0) = [44.76, 0.126/sqrt(p)); A*d_lo = 2.24; last S-interval used m=83
+  A=0.10 th=0.0625: d1 not in [22.63, 433.8) = [22.63, 0.434/sqrt(p)); A*d_lo = 2.26; last S-interval used m=288
+  A=0.10 th=0.2500: d1 not in [22.90, 389.2) = [22.90, 0.389/sqrt(p)); A*d_lo = 2.29; last S-interval used m=259
+  A=0.10 th=1.0000: d1 not in [23.00, 214.2) = [23.00, 0.214/sqrt(p)); A*d_lo = 2.30; last S-interval used m=142
+  A=0.20 th=0.0625: d1 not in [11.04, 452.3) = [11.04, 0.452/sqrt(p)); A*d_lo = 2.21; last S-interval used m=301
+  A=0.20 th=0.2500: d1 not in [11.16, 433.0) = [11.16, 0.433/sqrt(p)); A*d_lo = 2.23; last S-interval used m=288
+  A=0.20 th=1.0000: d1 not in [11.28, 329.0) = [11.28, 0.329/sqrt(p)); A*d_lo = 2.26; last S-interval used m=218
+
+B. Band certified on whole intervals on the k = 0, c = 1 runs (inputs: the run's A, theta, p)
+  th=0.0625 p=1.5e-05 A=0.1205: d1 not in [18.50, 114.2) = [18.50, 0.442/sqrt(p)); actual d1 = 219.0
+  th=0.0625 p=1.5e-06 A=0.1210: d1 not in [18.50, 361.8) = [18.50, 0.443/sqrt(p)); actual d1 = 694.8
+  th=0.0625 p=5.0e-05 A=0.1200: d1 not in [18.87, 52.3) = [18.87, 0.370/sqrt(p)); actual d1 = 119.5
+  th=0.0625 p=5.0e-06 A=0.1208: d1 not in [18.50, 198.0) = [18.50, 0.443/sqrt(p)); actual d1 = 380.1
+  th=0.0625 p=5.0e-07 A=0.1211: d1 not in [18.50, 637.8) = [18.50, 0.451/sqrt(p)); actual d1 = 1204.1
+  th=0.0039 p=1.5e-05 A=0.1065: d1 not in [21.39, 116.0) = [21.39, 0.449/sqrt(p)); actual d1 = 223.5
+  th=0.0039 p=1.5e-06 A=0.1069: d1 not in [21.24, 373.9) = [21.24, 0.458/sqrt(p)); actual d1 = 709.0
+  th=0.0039 p=5.0e-05 A=0.1060: d1 not in [21.51, 51.9) = [21.51, 0.367/sqrt(p)); actual d1 = 122.0
+  th=0.0039 p=5.0e-06 A=0.1068: d1 not in [21.29, 201.1) = [21.29, 0.450/sqrt(p)); actual d1 = 387.9
+  th=0.0039 p=5.0e-07 A=0.1070: d1 not in [21.21, 647.9) = [21.21, 0.458/sqrt(p)); actual d1 = 1228.7
+
+C. Dichotomy at p = 1e-6: every MPE with the given A has d1 < d_lo, or growth >= the Corollary T2 floor at xi = the band's top
+  A=0.05 th=0.0625: d1 < 43.05, or sqrt(p) d1 >= 0.224 and growth >= 0.00282
+  A=0.05 th=0.2500: d1 < 43.58, or sqrt(p) d1 >= 0.189 and growth >= 0.00199
+  A=0.05 th=1.0000: d1 < 44.76, or sqrt(p) d1 >= 0.126 and growth >= 0.00089
+  A=0.10 th=0.0625: d1 < 22.63, or sqrt(p) d1 >= 0.434 and growth >= 0.01054
+  A=0.10 th=0.2500: d1 < 22.90, or sqrt(p) d1 >= 0.389 and growth >= 0.00850
+  A=0.10 th=1.0000: d1 < 23.00, or sqrt(p) d1 >= 0.214 and growth >= 0.00258
+  A=0.20 th=0.0625: d1 < 11.04, or sqrt(p) d1 >= 0.452 and growth >= 0.01144
+  A=0.20 th=0.2500: d1 < 11.16, or sqrt(p) d1 >= 0.433 and growth >= 0.01050
+  A=0.20 th=1.0000: d1 < 11.28, or sqrt(p) d1 >= 0.329 and growth >= 0.00608
+
+D. Band on a box: valid for every A >= A_min, every theta <= theta_max, every p <= p1 (fixed-W_bar version)
+  p1=1e-05 A_min=0.05 th_max=0.0625: d1 not in [44.01, 0.222/sqrt(p)); A_min*d_lo=2.20; Corollary T2 at xi=0.222: p0=9.40e-06, uniform floor 0.00270 for p <= p0
+  p1=1e-05 A_min=0.05 th_max=0.2500: d1 not in [49.78, 0.158/sqrt(p)); A_min*d_lo=2.49; Corollary T2 at xi=0.158: p0=3.89e-06, uniform floor 0.00137 for p <= p0
+  p1=1e-05 A_min=0.05 th_max=1.0000: nothing certified
+  p1=1e-05 A_min=0.10 th_max=0.0625: d1 not in [22.63, 0.433/sqrt(p)); A_min*d_lo=2.26; Corollary T2 at xi=0.433: p0=5.37e-05, uniform floor 0.01003 for p <= p0
+  p1=1e-05 A_min=0.10 th_max=0.2500: d1 not in [23.00, 0.303/sqrt(p)); A_min*d_lo=2.30; Corollary T2 at xi=0.303: p0=2.07e-05, uniform floor 0.00498 for p <= p0
+  p1=1e-05 A_min=0.10 th_max=1.0000: d1 not in [23.81, 0.213/sqrt(p)); A_min*d_lo=2.38; Corollary T2 at xi=0.213: p0=8.28e-06, uniform floor 0.00248 for p <= p0
+  p1=1e-05 A_min=0.20 th_max=0.0625: d1 not in [11.00, 0.452/sqrt(p)); A_min*d_lo=2.20; Corollary T2 at xi=0.452: p0=6.14e-05, uniform floor 0.01088 for p <= p0
+  p1=1e-05 A_min=0.20 th_max=0.2500: d1 not in [11.03, 0.431/sqrt(p)); A_min*d_lo=2.21; Corollary T2 at xi=0.431: p0=5.31e-05, uniform floor 0.00992 for p <= p0
+  p1=1e-05 A_min=0.20 th_max=1.0000: d1 not in [11.16, 0.302/sqrt(p)); A_min*d_lo=2.23; Corollary T2 at xi=0.302: p0=2.06e-05, uniform floor 0.00494 for p <= p0
+  p1=1e-06 A_min=0.05 th_max=0.0625: d1 not in [42.86, 0.225/sqrt(p)); A_min*d_lo=2.14; Corollary T2 at xi=0.225: p0=9.58e-06, uniform floor 0.00275 for p <= p0
+  p1=1e-06 A_min=0.05 th_max=0.2500: d1 not in [43.36, 0.188/sqrt(p)); A_min*d_lo=2.17; Corollary T2 at xi=0.188: p0=6.22e-06, uniform floor 0.00194 for p <= p0
+  p1=1e-06 A_min=0.05 th_max=1.0000: d1 not in [44.83, 0.126/sqrt(p)); A_min*d_lo=2.24; Corollary T2 at xi=0.126: p0=2.22e-06, uniform floor 0.00087 for p <= p0
+  p1=1e-06 A_min=0.10 th_max=0.0625: d1 not in [22.49, 0.434/sqrt(p)); A_min*d_lo=2.25; Corollary T2 at xi=0.434: p0=5.39e-05, uniform floor 0.01006 for p <= p0
+  p1=1e-06 A_min=0.10 th_max=0.2500: d1 not in [22.53, 0.389/sqrt(p)); A_min*d_lo=2.25; Corollary T2 at xi=0.389: p0=4.12e-05, uniform floor 0.00813 for p <= p0
+  p1=1e-06 A_min=0.10 th_max=1.0000: d1 not in [22.72, 0.214/sqrt(p)); A_min*d_lo=2.27; Corollary T2 at xi=0.214: p0=8.36e-06, uniform floor 0.00250 for p <= p0
+  p1=1e-06 A_min=0.20 th_max=0.0625: d1 not in [11.00, 0.452/sqrt(p)); A_min*d_lo=2.20; Corollary T2 at xi=0.452: p0=6.16e-05, uniform floor 0.01090 for p <= p0
+  p1=1e-06 A_min=0.20 th_max=0.2500: d1 not in [11.00, 0.433/sqrt(p)); A_min*d_lo=2.20; Corollary T2 at xi=0.433: p0=5.36e-05, uniform floor 0.01002 for p <= p0
+  p1=1e-06 A_min=0.20 th_max=1.0000: d1 not in [11.02, 0.329/sqrt(p)); A_min*d_lo=2.20; Corollary T2 at xi=0.329: p0=2.56e-05, uniform floor 0.00586 for p <= p0
+  p1=1e-07 A_min=0.05 th_max=0.0625: d1 not in [42.70, 0.386/sqrt(p)); A_min*d_lo=2.14; Corollary T2 at xi=0.386: p0=4.05e-05, uniform floor 0.00798 for p <= p0
+  p1=1e-07 A_min=0.05 th_max=0.2500: d1 not in [42.77, 0.300/sqrt(p)); A_min*d_lo=2.14; Corollary T2 at xi=0.300: p0=2.04e-05, uniform floor 0.00489 for p <= p0
+  p1=1e-07 A_min=0.05 th_max=1.0000: d1 not in [42.95, 0.126/sqrt(p)); A_min*d_lo=2.15; Corollary T2 at xi=0.126: p0=2.23e-06, uniform floor 0.00088 for p <= p0
+  p1=1e-07 A_min=0.10 th_max=0.0625: d1 not in [22.49, 0.446/sqrt(p)); A_min*d_lo=2.25; Corollary T2 at xi=0.446: p0=5.99e-05, uniform floor 0.01061 for p <= p0
+  p1=1e-07 A_min=0.10 th_max=0.2500: d1 not in [22.52, 0.389/sqrt(p)); A_min*d_lo=2.25; Corollary T2 at xi=0.389: p0=4.13e-05, uniform floor 0.00814 for p <= p0
+  p1=1e-07 A_min=0.10 th_max=1.0000: d1 not in [22.55, 0.247/sqrt(p)); A_min*d_lo=2.26; Corollary T2 at xi=0.247: p0=1.21e-05, uniform floor 0.00334 for p <= p0
+  p1=1e-07 A_min=0.20 th_max=0.0625: d1 not in [11.00, 0.452/sqrt(p)); A_min*d_lo=2.20; Corollary T2 at xi=0.452: p0=6.16e-05, uniform floor 0.01091 for p <= p0
+  p1=1e-07 A_min=0.20 th_max=0.2500: d1 not in [11.00, 0.433/sqrt(p)); A_min*d_lo=2.20; Corollary T2 at xi=0.433: p0=5.37e-05, uniform floor 0.01003 for p <= p0
+  p1=1e-07 A_min=0.20 th_max=1.0000: d1 not in [11.02, 0.339/sqrt(p)); A_min*d_lo=2.20; Corollary T2 at xi=0.339: p0=2.84e-05, uniform floor 0.00619 for p <= p0
+  p1=1e-08 A_min=0.05 th_max=0.0625: d1 not in [42.70, 0.407/sqrt(p)); A_min*d_lo=2.14; Corollary T2 at xi=0.407: p0=4.51e-05, uniform floor 0.00889 for p <= p0
+  p1=1e-08 A_min=0.05 th_max=0.2500: d1 not in [42.77, 0.323/sqrt(p)); A_min*d_lo=2.14; Corollary T2 at xi=0.323: p0=2.46e-05, uniform floor 0.00564 for p <= p0
+  p1=1e-08 A_min=0.05 th_max=1.0000: d1 not in [42.80, 0.176/sqrt(p)); A_min*d_lo=2.14; Corollary T2 at xi=0.176: p0=5.20e-06, uniform floor 0.00169 for p <= p0
+  p1=1e-08 A_min=0.10 th_max=0.0625: d1 not in [22.49, 0.448/sqrt(p)); A_min*d_lo=2.25; Corollary T2 at xi=0.448: p0=6.05e-05, uniform floor 0.01071 for p <= p0
+  p1=1e-08 A_min=0.10 th_max=0.2500: d1 not in [22.52, 0.402/sqrt(p)); A_min*d_lo=2.25; Corollary T2 at xi=0.402: p0=4.40e-05, uniform floor 0.00867 for p <= p0
+  p1=1e-08 A_min=0.10 th_max=1.0000: d1 not in [22.55, 0.265/sqrt(p)); A_min*d_lo=2.26; Corollary T2 at xi=0.265: p0=1.45e-05, uniform floor 0.00381 for p <= p0
+  p1=1e-08 A_min=0.20 th_max=0.0625: d1 not in [11.00, 0.452/sqrt(p)); A_min*d_lo=2.20; Corollary T2 at xi=0.452: p0=6.16e-05, uniform floor 0.01091 for p <= p0
+  p1=1e-08 A_min=0.20 th_max=0.2500: d1 not in [11.00, 0.433/sqrt(p)); A_min*d_lo=2.20; Corollary T2 at xi=0.433: p0=5.37e-05, uniform floor 0.01003 for p <= p0
+  p1=1e-08 A_min=0.20 th_max=1.0000: d1 not in [11.02, 0.339/sqrt(p)); A_min*d_lo=2.20; Corollary T2 at xi=0.339: p0=2.84e-05, uniform floor 0.00619 for p <= p0

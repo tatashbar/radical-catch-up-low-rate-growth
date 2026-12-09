@@ -1,0 +1,143 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Acemoglu and Akcigit(2012)]{aa2012}
+Daron Acemoglu and Ufuk Akcigit.
+\newblock Intellectual property rights policy, competition and innovation.
+\newblock \emph{Journal of the European Economic Association}, 10\penalty0
+  (1):\penalty0 1--42, 2012.
+\newblock \doi{10.1111/j.1542-4774.2011.01053.x}.
+
+\bibitem[Aghion et~al.(2001)Aghion, Harris, Howitt, and Vickers]{ahhv2001}
+Philippe Aghion, Christopher Harris, Peter Howitt, and John Vickers.
+\newblock Competition, imitation and growth with step-by-step innovation.
+\newblock \emph{Review of Economic Studies}, 68\penalty0 (3):\penalty0
+  467--492, 2001.
+\newblock \doi{10.1111/1467-937X.00177}.
+
+\bibitem[Aghion et~al.(2005)Aghion, Bloom, Blundell, Griffith, and
+  Howitt]{abbgh2005}
+Philippe Aghion, Nicholas Bloom, Richard Blundell, Rachel Griffith, and Peter
+  Howitt.
+\newblock Competition and innovation: An inverted-{U} relationship.
+\newblock \emph{Quarterly Journal of Economics}, 120\penalty0 (2):\penalty0
+  701--728, 2005.
+\newblock \doi{10.1093/qje/120.2.701}.
+
+\bibitem[Aghion et~al.(2023)Aghion, Bergeaud, Boppart, Klenow, and
+  Li]{abbkl2023}
+Philippe Aghion, Antonin Bergeaud, Timo Boppart, Peter~J. Klenow, and Huiyu Li.
+\newblock A theory of falling growth and rising rents.
+\newblock \emph{Review of Economic Studies}, 90\penalty0 (6):\penalty0
+  2675--2702, 2023.
+\newblock \doi{10.1093/restud/rdad016}.
+
+\bibitem[Akcigit and Ates(2023)]{akcigitates2023}
+Ufuk Akcigit and Sina~T. Ates.
+\newblock What happened to {US} business dynamism?
+\newblock \emph{Journal of Political Economy}, 131\penalty0 (8):\penalty0
+  2059--2124, 2023.
+\newblock \doi{10.1086/724289}.
+
+\bibitem[Akcigit et~al.(2026)Akcigit, Ates, and Impullitti]{aai2026}
+Ufuk Akcigit, Sina~T. Ates, and Giammario Impullitti.
+\newblock Innovation and trade policy in a globalized world.
+\newblock \emph{Journal of Political Economy Macroeconomics}, 4\penalty0
+  (2):\penalty0 211--255, 2026.
+\newblock \doi{10.1086/740428}.
+
+\bibitem[Budd et~al.(1993)Budd, Harris, and Vickers]{bhv1993}
+Christopher Budd, Christopher Harris, and John Vickers.
+\newblock A model of the evolution of duopoly: Does the asymmetry between firms
+  tend to increase or decrease?
+\newblock \emph{Review of Economic Studies}, 60\penalty0 (3):\penalty0
+  543--573, 1993.
+\newblock \doi{10.2307/2298124}.
+
+\bibitem[Chikis et~al.(2021)Chikis, Goldberg, and L{\'o}pez-Salido]{cgl2021}
+Craig~A. Chikis, Jonathan~E. Goldberg, and J.~David L{\'o}pez-Salido.
+\newblock Do low interest rates harm innovation, competition, and productivity
+  growth?
+\newblock CEPR Discussion Paper 16184, Centre for Economic Policy Research,
+  2021.
+
+\bibitem[Chikis et~al.(2023)Chikis, Goldberg, and L{\'o}pez-Salido]{cgl2023}
+Craig~A. Chikis, Jonathan Goldberg, and David L{\'o}pez-Salido.
+\newblock A comment on: ``{Low} interest rates, market power, and productivity
+  growth''.
+\newblock \emph{Econometrica}, 91\penalty0 (6):\penalty0 2457--2461, 2023.
+\newblock \doi{10.3982/ECTA20621}.
+
+\bibitem[Fudenberg et~al.(1983)Fudenberg, Gilbert, Stiglitz, and
+  Tirole]{fgst1983}
+Drew Fudenberg, Richard Gilbert, Joseph Stiglitz, and Jean Tirole.
+\newblock Preemption, leapfrogging and competition in patent races.
+\newblock \emph{European Economic Review}, 22\penalty0 (1):\penalty0 3--31,
+  1983.
+\newblock \doi{10.1016/0014-2921(83)90087-9}.
+
+\bibitem[Jo and Kim(2026)]{jokim2026}
+Karam Jo and Seula Kim.
+\newblock Heterogeneous innovations and growth under imperfect technology
+  spillovers.
+\newblock \emph{Journal of Monetary Economics}, 158:\penalty0 103899, 2026.
+\newblock \doi{10.1016/j.jmoneco.2026.103899}.
+
+\bibitem[Krawczyk(1969)]{krawczyk1969}
+Rudolf Krawczyk.
+\newblock {Newton-Algorithmen} zur {Bestimmung} von {Nullstellen} mit
+  {Fehlerschranken}.
+\newblock \emph{Computing}, 4\penalty0 (3):\penalty0 187--201, 1969.
+\newblock \doi{10.1007/BF02234767}.
+
+\bibitem[Krawczyk and Neumaier(1985)]{krawczykneumaier1985}
+R. Krawczyk and A. Neumaier.
+\newblock Interval slopes for rational functions and associated centered forms.
+\newblock \emph{SIAM Journal on Numerical Analysis}, 22\penalty0 (3):\penalty0
+  604--616, 1985.
+\newblock \doi{10.1137/0722037}.
+
+\bibitem[Kroen et~al.(2021)Kroen, Liu, Mian, and Sufi]{klms2021}
+Thomas Kroen, Ernest Liu, Atif Mian, and Amir Sufi.
+\newblock Falling rates and rising superstars.
+\newblock NBER Working Paper 29368, National Bureau of Economic Research, 2021.
+\newblock \doi{10.3386/w29368}.
+
+\bibitem[Liu et~al.(2022)Liu, Mian, and Sufi]{lms2022}
+Ernest Liu, Atif Mian, and Amir Sufi.
+\newblock Low interest rates, market power, and productivity growth.
+\newblock \emph{Econometrica}, 90\penalty0 (1):\penalty0 193--221, 2022.
+\newblock \doi{10.3982/ECTA17408}.
+
+\bibitem[Liu et~al.(2024)Liu, Mian, and Sufi]{lmsreply}
+Ernest Liu, Atif Mian, and Amir Sufi.
+\newblock Response to {Chikis}, {Goldberg}, and {Lopez-Salido} (2023), ``{A}
+  comment on: {Low} interest rates, market power, and productivity growth''.
+\newblock Unpublished note, 2024.
+\newblock Replication code: \doi{10.5281/zenodo.11182430}.
+
+\bibitem[Mertens and Neyman(1981)]{mn1981}
+Jean-Fran{\c{c}}ois Mertens and Abraham Neyman.
+\newblock Stochastic games.
+\newblock \emph{International Journal of Game Theory}, 10\penalty0
+  (2):\penalty0 53--66, 1981.
+\newblock \doi{10.1007/BF01769259}.
+
+\bibitem[Moore(1977)]{moore1977}
+R.~E. Moore.
+\newblock A test for existence of solutions to nonlinear systems.
+\newblock \emph{SIAM Journal on Numerical Analysis}, 14\penalty0 (4):\penalty0
+  611--615, 1977.
+\newblock \doi{10.1137/0714040}.
+
+\bibitem[Neumaier(1990)]{neumaier1990}
+Arnold Neumaier.
+\newblock \emph{Interval Methods for Systems of Equations}.
+\newblock Cambridge University Press, Cambridge, 1990.
+\newblock \doi{10.1017/CBO9780511526473}.
+
+\end{thebibliography}
